@@ -1,0 +1,73 @@
+# Overview
+
+All VertNet API access is over HTTP and is accessed from the api.vertnet-portal.appspot.com domain. All data is sent and received as JSON. Request objects accept the following properties:
+
+```
+q: query string
+l: max number of records to return (limit)
+c: search cursor for paging over multiple results
+```
+
+Response objects contain the following properties:
+
+```
+recs: list of Darwin Core record objects
+count: approximate number of records in index
+cursor: string cursor if there are more records to page over
+```
+
+# Search API
+
+The VertNet search API supports querying records in the Darwin Core index. The query itself is a [Google query string](https://developers.google.com/appengine/docs/python/search/query_strings) and you can optionally supply a limit and a cursor (for paging over results).
+
+A query string is just a string that contains at most 2000 Unicode characters. They should be lower case since search is case insensitive and boolean operators AND, OR, and NOT are recognized by writing them in upper case.
+
+With query strings we can do global full text search, field keyword search, and spatial search.
+
+## Global full text search
+
+This is the easiest search option. It lets us search all records that contain a set of keywords. For example, to search all records in the index that contain "mvz", "bird", and "california" anywhere in the record:
+
+```
+/api/search?q={"q":"mvz bird california"}
+```
+Checkout the [global search](https://developers.google.com/appengine/docs/python/search/query_strings#Python_Global_search) docs for all the options here, including one-value queries, multi-value queries, boolean operators, stemming, and tokenization.
+
+## Field keyword search
+
+This option lets us search on specific Darwin Core terms. We've indexed the following terms as text fields:
+
+```
+Year
+Genus
+InstitutionCode
+Country
+StateProvince
+County
+SpecificEpithet
+CatalogNumber
+CollectorName
+Class
+```
+
+For example, to find birds in california from 1977:
+
+```
+/api/search?q={"q":"class:aves stateprovince:california year:1977"}
+```
+
+We've also indexed non Darwin Core terms to allow you to find records with media, with tissues, and that are mappable. To find all mappable records with media and tissues:
+
+```
+/api/search?q={"q":"mappable:1 media:1 tissue:1"}
+```
+
+Checkout the [text field keyword search docs](https://developers.google.com/appengine/docs/python/search/query_strings#Python_Queries_on_text_and_HTML_fields) for all the options when searching on text-based field keywords. 
+
+## Spatial search
+
+This option allows you to search within a specified number of meters around a given spatial coordinate. Check out the [docs](https://developers.google.com/appengine/docs/python/search/query_strings#Python_Queries_on_geopoint_fields) for more details, but here's an example of searching for all birds within 1000 meters of a given point:
+
+```
+/api/search?q={"q":"distance(location,geopoint(35.2, 40.5))<1000 class:aves"}
+```
