@@ -69,5 +69,5 @@ Checkout the [text field keyword search docs](https://developers.google.com/appe
 This option allows you to search within a specified number of meters around a given spatial coordinate. Check out the [docs](https://developers.google.com/appengine/docs/python/search/query_strings#Python_Queries_on_geopoint_fields) for more details, but here's an example of searching for all birds within 1000 meters of a given point:
 
 ```
-/api/search?q={"q":"distance(location,geopoint(35.2, 40.5))<1000 class:aves"}
+/api/search?q={"q":"distance(location,geopoint(37.2,-122))<1000 class:aves"}
 ```
