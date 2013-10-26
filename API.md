@@ -56,10 +56,10 @@ For example, to find birds in california from 1977:
 /api/search?q={"q":"class:aves stateprovince:california year:1977"}
 ```
 
-We've also indexed non Darwin Core terms to allow you to find records with media, with tissues, and that are mappable. To find all mappable records with media and tissues:
+We've also indexed non Darwin Core terms to allow you to find records with media, with tissues, and that are mappable. To find all mappable records for the MVZ:
 
 ```
-/api/search?q={"q":"mappable:1 media:1 tissue:1"}
+/api/search?q={"q":"mappable:1 institutioncode:mvz"}
 ```
 
 Checkout the [text field keyword search docs](https://developers.google.com/appengine/docs/python/search/query_strings#Python_Queries_on_text_and_HTML_fields) for all the options when searching on text-based field keywords. 
