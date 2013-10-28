@@ -18,7 +18,7 @@ cursor: string cursor if there are more records to page over
 
 # Search API
 
-The VertNet search API supports querying records in the Darwin Core index. The query itself is a [Google query string](https://developers.google.com/appengine/docs/python/search/query_strings) and you can optionally supply a limit and a cursor (for paging over results).
+The VertNet Search API supports querying records in the Darwin Core index. The query itself is a [Google query string](https://developers.google.com/appengine/docs/python/search/query_strings) and you can optionally supply a limit and a cursor (for paging over results).
 
 A query string is just a string that contains at most 2000 Unicode characters. They should be lower case since search is case insensitive and boolean operators AND, OR, and NOT are recognized by writing them in upper case.
 
@@ -70,4 +70,22 @@ This option allows you to search within a specified number of meters around a gi
 
 ```
 /api/search?q={"q":"distance(location,geopoint(37.2,-122))<1000 class:aves"}
+```
+
+# Download API
+
+The VertNet Download API supports downloading records as a tab delimited text file by supplying a query string, filename, and an email address. Download jobs are queued up FIFO style and an email is sent when the results are ready for download via URL from Google Cloud Storage.
+
+The following request object properties are required:
+
+```
+q - the query string
+n - the name of your download result file
+e - the email address to ping when results are ready for download
+```
+
+Here's an example download request:
+
+```
+/api/download?q={"q":"mappable:1 institutioncode:mvz","e":"you@gmail.com","n":"myresults"}
 ```
