@@ -92,7 +92,9 @@ Here's an example download request:
 
 # Feedback API
 
-The VertNet Feedback API is actually just a URL for submitting a GitHub issue for a particular record via the VertNet portal. Given a record received through the VertNet Search API, the URL can be created like this:
+The VertNet Feedback API is actually just a URL for submitting a GitHub issue for a particular record via the VertNet portal. This makes it super straight forward to submit data issues without needing to authenticate API access to GitHub. 
+
+Given a record received through the VertNet Search API, the URL can be created like this:
 
 ```javascript
 var keyname = record['keyname'];
