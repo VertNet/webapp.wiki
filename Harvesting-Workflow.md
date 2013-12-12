@@ -90,9 +90,11 @@ Enter
 ```
 response will be:
 ```bash
-Got #<Namespace gulo.harvest>
+#<Namespace gulo.harvest>
+gulo.harvest=>
 ```
-Next sync the resource_staging table on CartoDB and populate the resource table ```bash
+Next sync the resource_staging table on CartoDB and populate the resource table 
+```bash
 (https://vertnet.cartodb.com/tables/resource):
 (sync-resource-table)
 ```
