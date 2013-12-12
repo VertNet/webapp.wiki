@@ -20,8 +20,9 @@ For further reference see:
 http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
 
 Use this new Key pair name (vertnetjrw in the following example) to launch an instance of the image ami-5cebac35 created specifically for harvesting:
-
+```bash
 ec2-run-instances ami-5cebac35 -n 1 -k vertnetjrw --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
+```
 
 Make note of the charges on the EC2 account in order to get the difference after harvesting (https://portal.aws.amazon.com/gp/aws/developer/account?ie=UTF8&action=activity-summary). Note charges are for instance time, mostly, at $0.45 per hour.
 Confirm the instance is running at:
@@ -29,28 +30,29 @@ Confirm the instance is running at:
 https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:
 
 Click on the instance to see the details, including the DNS entry, which can also be determined from:
-
+```bash
 ec2-describe-instances -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
-
+```
 It should be something of the form:
 ec2-50-19-163-49.compute-1.amazonaws.com
 
-ssh into that instance using the key pair name and user ubuntu:
-
+ssh into that instance using the key pair name, user ubuntu, and DNS entry:
+```bash
 ssh -i ~/.ssh/vertnetjrw.pem ubuntu@ec2-50-19-163-49.compute-1.amazonaws.com
-
+```
 Once logged in, from the home directory, bootstrap the instance with software needed for harvest:
-
+```bash
 curl -O https://raw.github.com/VertNet/gulo/develop/dev/bootstrap.sh
 chmod a+x bootstrap.sh
 ./bootstrap.sh (or ec2-bootstrap.sh?)
-
+```
 Question: There is also an ec2-bootstrap.sh on GitHub. What is that for?
 
 At this point there should be a folder called gulo. Make sure that has the latest code:
+```bash
 cd gulo
 git pull origin develop
-
+```
 The default Amazon Machine Image (AMI) has two volumes, of 8GB and 40GB respectively. 40GB is not enough for a full harvest. As of 14 Nov 2013, with 108 resources and 9.5M records consisting of 21.14GB, 100GB of disk space was sufficient. If space is a problem during harvest, errors will occur such as the following:
 "ERROR: Resource http://ipt.vertnet.org:8080/ipt/resource.do?r=kstc_schmidt_birds (Failed to create directory within 10000 attempts (tried 1384385786425-0 to 1384385786425-9999))"
 
@@ -58,44 +60,53 @@ IllegalStateException Failed to create directory within 10000 attempts (tried 13
 
 To avoid this, before harvesting, create a new volume with enough space in the EC2 console in the Volumes panel, create volume. It must use the same region as the instance. Standard configuration, no snapshot. Attach it. Determine the attachment location in /dev, something like /dev/sdf or /dev/xvdf.
 Make the file system on the drive and mount it with owner ubuntu:
+```bash
 sudo mkfs -t ext3 /dev/xvdf
 sudo mount /dev/xvdf /mnt/beast
 sudo chown ubuntu:ubuntu /mnt/beast
-
+```
 There should now be a folder called /mnt/beast with owner ubuntu.
 
 Ready to harvest:
+```
 screen -m
 lein repl
-
+```
 when the repl comes up with the prompt:
+```bash
 (use 'gulo.harvest)
-
+```
 There will be an error that does not matter:
 SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 SLF4J: Defaulting to no-operation (NOP) logger implementation
 SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
 nil
 
+Enter
+```bash```
 (in-ns 'gulo.harvest)
+```
 response will be:
+```bash
 Got #<Namespace gulo.harvest>
-
-Next sync the resource_staging table on CartoDB and populate the resource table (https://vertnet.cartodb.com/tables/resource):
+```
+Next sync the resource_staging table on CartoDB and populate the resource table ```bash
+(https://vertnet.cartodb.com/tables/resource):
 (sync-resource-table)
-
+```
 Check the table to be sure that the counts are all correct. Old IPTs were a problem getting metadata at one point. There was no count problem 14 Nov 2013. If there is a problem, set the counts in the resource table to be in accord with the counts in IPT source.
 
 Note the time and then harvest:
+```bash
 (harvest-all "/mnt/beast")
-
+```
 One can detach/reattach screen to monitor progress as well as ssh in and out.
 
 One can monitor progress on Google Cloud Storage as well, either through the console. Data will go to the following folder, under a folder with today's date in the form yyyy-mm-dd:
-https://cloud.google.com/console#/project/522126137979/storage/vn-staging/data/
+https://cloud.google.com/console#/project/522126137979/storage/vn-harvest/data/
 
 or with gsutil, using, for example: 
-gsutil du -ch gs://vn-staging/data/2013-11-14
+gsutil du -ch gs://vn-harvest/data/2013-11-14
 
 Harvest should finish up with something like this:
 "Downloading records from http://ipt.vertnet.org:8080/ipt/resource.do?r=amnh_mammals"
@@ -107,4 +118,6 @@ Harvest should finish up with something like this:
 nil
 
 Full harvest of 9522748 records from 108 resources took 4h20m on 14 Nov 2013. Number of records can be determined in SQL panel in CartoDB resource table by 
+bash```
 SELECT sum(count) from resource
+```
