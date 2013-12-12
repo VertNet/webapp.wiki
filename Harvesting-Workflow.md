@@ -20,22 +20,27 @@ For further reference see:
 http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
 
 Use this new Key pair name (vertnetjrw in the following example) to launch an instance of the image ami-5cebac35 created specifically for harvesting:
+
 ec2-run-instances ami-5cebac35 -n 1 -k vertnetjrw --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
 
-Make note of the charges on the EC2 account in order to get the difference after harvesting. Note charges are for instance time, mostly, at $0.45 per hour.
+Make note of the charges on the EC2 account in order to get the difference after harvesting (https://portal.aws.amazon.com/gp/aws/developer/account?ie=UTF8&action=activity-summary). Note charges are for instance time, mostly, at $0.45 per hour.
 Confirm the instance is running at:
+
 https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:
 
 Click on the instance to see the details, including the DNS entry, which can also be determined from:
+
 ec2-describe-instances -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
 
 It should be something of the form:
 ec2-50-19-163-49.compute-1.amazonaws.com
 
 ssh into that instance using the key pair name and user ubuntu:
+
 ssh -i ~/.ssh/vertnetjrw.pem ubuntu@ec2-50-19-163-49.compute-1.amazonaws.com
 
 Once logged in, from the home directory, bootstrap the instance with software needed for harvest:
+
 curl -O https://raw.github.com/VertNet/gulo/develop/dev/bootstrap.sh
 chmod a+x bootstrap.sh
 ./bootstrap.sh (or ec2-bootstrap.sh?)
