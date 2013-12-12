@@ -77,13 +77,14 @@ when the repl comes up with the prompt:
 (use 'gulo.harvest)
 ```
 There will be an error that does not matter:
+```bash
 SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
 SLF4J: Defaulting to no-operation (NOP) logger implementation
 SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
 nil
-
+```
 Enter
-```bash```
+```bash
 (in-ns 'gulo.harvest)
 ```
 response will be:
