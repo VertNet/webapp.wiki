@@ -100,27 +100,30 @@ response will be:
 gulo.harvest=>
 ```
 
-To harvest all resources, next sync the resource_staging table on CartoDB and populate the resource table 
+Note the time if you want to track progress and then harvest:
+
+To harvest a list of resources from a file
 ```bash
-(https://vertnet.cartodb.com/tables/resource):
+(harvest-all "/mnt/beast" :path-file "/home/ubuntu/resource_list.txt")
+```
+where resource_list.txt contains the list of URLs IPT resources. For example, 
+```bash
+http://ipt.vertnet.org:8080/ipt/resource.do?r=ccber_mammals. 
+```
+
+To harvest all registered resources, sync the resource_staging table on CartoDB and populate the resource table at https://vertnet.cartodb.com/tables/resource. 
+```bash
 (sync-resource-table)
 ```
 Check the table to be sure that the counts are all correct. Old IPTs were a problem getting metadata at one point. There was no count problem 14 Nov 2013. If there is a problem, set the counts in the resource table to be in accord with the counts in IPT source.
 
-Note the time and then harvest:
 ```bash
 (harvest-all "/mnt/beast")
 ```
-Or to harvest a list of resource from a file
-```bash
-(harvest-all "/mnt/beast" :path-file "/home/ubuntu/resource_list.txt")
-```
-where resource_list.txt contains the list of URLs IPT resources. For example, http://ipt.vertnet.org:8080/ipt/resource.do?r=ccber_mammals. 
-
 One can detach/reattach screen to monitor progress as well as ssh in and out.
 
-One can monitor progress on Google Cloud Storage as well, either through the console. Data will go to the following folder, under a folder with today's date in the form yyyy-mm-dd:
-https://cloud.google.com/console#/project/522126137979/storage/vn-harvest/data/
+One can monitor progress on Google Cloud Storage as well. Data will go to a folder with today's date in the form yyyy-mm-dd that can be accessed from the Google Cloud Storage Console:
+https://cloud.google.com/console#/project/apps~vertnet-portal/storage/vn-harvest/data/2013-12-13/
 
 or with gsutil, using, for example: 
 ```bash
@@ -142,3 +145,5 @@ Full harvest of 9522748 records from 108 resources took 4h20m on 14 Nov 2013. Nu
 bash```
 SELECT sum(count) from resource
 ```
+
+Remember to Terminate the EC2 instance (https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:) and delete and associated volumes (https://console.aws.amazon.com/ec2/home?region=us-east-1#s=Volumes) in order to avoid incurring ongoing costs when the instance is not being used.
