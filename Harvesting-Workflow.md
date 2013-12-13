@@ -141,6 +141,13 @@ Harvest should finish up with something like this:
 nil
 ```
 
+Set the Access Control List to make the harvested files publicly readable:
+```bash
+dev:gulo tuco$ gsutil -m setacl -R -a public-read gs://vn-harvest
+You are using a deprecated alias, "setacl", for the "acl" command.
+Please use "acl" with the appropriate sub-command in the future. See
+"gsutil help acl" for details.
+```
 Full harvest of 9522748 records from 108 resources took 4h20m on 14 Nov 2013. Number of records can be determined in SQL panel in CartoDB resource table by 
 ```bash
 SELECT sum(count) from resource
