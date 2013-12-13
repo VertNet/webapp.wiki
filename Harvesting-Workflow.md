@@ -99,7 +99,8 @@ response will be:
 #<Namespace gulo.harvest>
 gulo.harvest=>
 ```
-Next sync the resource_staging table on CartoDB and populate the resource table 
+
+To harvest all resources, next sync the resource_staging table on CartoDB and populate the resource table 
 ```bash
 (https://vertnet.cartodb.com/tables/resource):
 (sync-resource-table)
@@ -110,6 +111,12 @@ Note the time and then harvest:
 ```bash
 (harvest-all "/mnt/beast")
 ```
+Or to harvest a list of resource from a file
+```bash
+(harvest-all "/mnt/beast" :path-file "/home/ubuntu/resource_list.txt")
+```
+where resource_list.txt contains the list of URLs IPT resources. For example, http://ipt.vertnet.org:8080/ipt/resource.do?r=ccber_mammals. 
+
 One can detach/reattach screen to monitor progress as well as ssh in and out.
 
 One can monitor progress on Google Cloud Storage as well, either through the console. Data will go to the following folder, under a folder with today's date in the form yyyy-mm-dd:
