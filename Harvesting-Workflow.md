@@ -142,7 +142,7 @@ nil
 ```
 
 Full harvest of 9522748 records from 108 resources took 4h20m on 14 Nov 2013. Number of records can be determined in SQL panel in CartoDB resource table by 
-bash```
+```bash
 SELECT sum(count) from resource
 ```
 
