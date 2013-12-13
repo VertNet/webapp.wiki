@@ -67,6 +67,12 @@ sudo chown ubuntu:ubuntu /mnt/beast
 ```
 There should now be a folder called /mnt/beast with owner ubuntu.
 
+Following the guidelines at https://developers.google.com/storage/docs/gsutil_install#authenticate, run
+```bash
+gsutil config
+```
+use the authentication code for vertnet-project.
+
 Ready to harvest:
 ```
 screen -m
@@ -110,9 +116,12 @@ One can monitor progress on Google Cloud Storage as well, either through the con
 https://cloud.google.com/console#/project/522126137979/storage/vn-harvest/data/
 
 or with gsutil, using, for example: 
+```bash
 gsutil du -ch gs://vn-harvest/data/2013-11-14
+```
 
 Harvest should finish up with something like this:
+```bash
 "Downloading records from http://ipt.vertnet.org:8080/ipt/resource.do?r=amnh_mammals"
 "290333 records found"
 "Writing to /mnt/beast/2013-11-14/amnh_mammals-80b02e05-a008-4a71-a424-cf0937558e71/amnh_mammals-80b02e05-a008-4a71-a424-cf0937558e71.csv"
@@ -120,6 +129,7 @@ Harvest should finish up with something like this:
 "Copying /mnt/beast/2013-11-14/amnh_mammals-80b02e05-a008-4a71-a424-cf0937558e71 to gs://vn-staging/data/2013-11-14/"
 "Harvest complete."
 nil
+```
 
 Full harvest of 9522748 records from 108 resources took 4h20m on 14 Nov 2013. Number of records can be determined in SQL panel in CartoDB resource table by 
 bash```
