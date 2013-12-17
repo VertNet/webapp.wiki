@@ -124,27 +124,27 @@ Check the table to be sure that the counts are all correct. Old IPTs were a prob
 One can detach/reattach screen to monitor progress as well as ssh in and out.
 
 One can monitor progress on Google Cloud Storage as well. Data will go to a folder with today's date in the form yyyy-mm-dd that can be accessed from the Google Cloud Storage Console:
-https://cloud.google.com/console#/project/apps~vertnet-portal/storage/vn-harvest/data/2013-12-13/
+https://cloud.google.com/console#/project/apps~vertnet-portal/storage/vn-harvesting/data/2013-12-17/
 
 or with gsutil, using, for example: 
 ```bash
-gsutil du -ch gs://vn-harvest/data/2013-11-14
+gsutil du -ch gs://vn-harvesting/data/2013-12-17
 ```
 
 Harvest should finish up with something like this:
 ```bash
 "Downloading records from http://ipt.vertnet.org:8080/ipt/resource.do?r=amnh_mammals"
 "290333 records found"
-"Writing to /mnt/beast/2013-11-14/amnh_mammals-80b02e05-a008-4a71-a424-cf0937558e71/amnh_mammals-80b02e05-a008-4a71-a424-cf0937558e71.csv"
+"Writing to /mnt/beast/2013-12-17/amnh_mammals-80b02e05-a008-4a71-a424-cf0937558e71/amnh_mammals-80b02e05-a008-4a71-a424-cf0937558e71.csv"
 "Done harvesting amnh_mammals"
-"Copying /mnt/beast/2013-11-14/amnh_mammals-80b02e05-a008-4a71-a424-cf0937558e71 to gs://vn-staging/data/2013-11-14/"
+"Copying /mnt/beast/2013-12-17/amnh_mammals-80b02e05-a008-4a71-a424-cf0937558e71 to gs://vn-harvesting/data/2013-12-17/"
 "Harvest complete."
 nil
 ```
 
 Set the Access Control List to make the harvested files publicly readable:
 ```bash
-dev:gulo tuco$ gsutil -m setacl -R -a public-read gs://vn-harvest
+dev:gulo tuco$ gsutil -m setacl -R -a public-read gs://vn-harvesting
 You are using a deprecated alias, "setacl", for the "acl" command.
 Please use "acl" with the appropriate sub-command in the future. See
 "gsutil help acl" for details.
