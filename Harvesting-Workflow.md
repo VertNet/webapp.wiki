@@ -20,9 +20,9 @@ chmod 0600 ~/.ssh/vn2013-12-17.pem
 For further reference see:
 http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
 
-Use this new Key pair name (vertnetjrw in the following example) to launch an instance of the image ami-5cebac35 created specifically for harvesting:
+Use this new Key pair name (vn2013-12-17 in the following example) to launch an instance of the image ami-5cebac35 created specifically for harvesting:
 ```bash
-ec2-run-instances ami-5cebac35 -n 1 -k vertnetjrw --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
+ec2-run-instances ami-5cebac35 -n 1 -k vn2013-12-17 --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
 ```
 
 Make note of the charges on the EC2 account in order to get the difference after harvesting (https://portal.aws.amazon.com/gp/aws/developer/account?ie=UTF8&action=activity-summary). Note charges are for instance time, mostly, at $0.45 per hour.
