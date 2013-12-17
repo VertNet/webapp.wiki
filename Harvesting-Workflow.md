@@ -14,8 +14,9 @@ Login to Amazon Elastic Compute Console at:
 https://console.aws.amazon.com/ec2/v2/home?region=us-east-1
 
 Go to key pairs panel. For a new access point (new dev machine, for example), click on Create Key Pair. Give it a new name. Will download the private key to the file named [keyname].pem on the machine you're logged in from. Change the permissions of the .pem file specifically to read/write for the user only:
+```bash
 chmod 0600 vertnetjrw.pem
-
+```
 For further reference see:
 http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
 
