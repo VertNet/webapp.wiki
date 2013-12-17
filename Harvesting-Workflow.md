@@ -45,7 +45,7 @@ Once logged in, from the home directory, bootstrap the instance with software ne
 ```bash
 curl -O https://raw.github.com/VertNet/gulo/develop/dev/bootstrap.sh
 chmod a+x bootstrap.sh
-./bootstrap.sh (or ec2-bootstrap.sh?)
+./bootstrap.sh
 ```
 Question: There is also an ec2-bootstrap.sh on GitHub. What is that for?
 
