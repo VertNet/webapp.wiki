@@ -2,14 +2,14 @@ Application deployment begins with having new web site content or capability tha
 https://appengine.google.com/dashboard?&app_id=s~vertnet-portal
 
 To deploy, first run 'node' to complile the javascript:
-'''
+'''bash
 node r.js -o build.js
 '''
 
 Note: If nodejs is not already installed, download and install it and make sure it is accessible from the system path.
 
 Deploy to a test version 'myversion' of the application using the following command (do not use 'prod' as the version name for testing, as this is the default version reserved for the production application):
-'''
+'''bash
 appcfg.py update -V gittest .
 '''
 
