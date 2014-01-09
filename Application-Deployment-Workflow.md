@@ -2,16 +2,25 @@ Application deployment begins with having new web site content or capability tha
 
 https://appengine.google.com/dashboard?&app_id=s~vertnet-portal
 
-To deploy, first run 'node' while in the webapp/tools directory to compile the javascript:
+To develop a new feature called 'newfeature' off of the master branch:
+```bash
+git checkout master
+git pull
+git checkout -b feature/newfeature
+```
+
+Make changes to the code and commit these to the branch in the repository.
+
+```bash
+git commit -a -m "Comment on my changes."
+git push origin feature/newfeature
+```
+
+To test the changes in a particular version of the application (myversion in this example), compile the code by running nodejs in the tools directory, then deploy the application to App Engine by running appcfg.py in the webapp directory. Note: If nodejs is not already installed, download and install it and make sure it is accessible from the system path.
+
 ```bash
 cd tools
 node r.js -o build.js
-```
-
-Note: If nodejs is not already installed, download and install it and make sure it is accessible from the system path.
-
-From the webapp directory, deploy to a test version 'myversion' of the application using the following command (do not use 'prod' as the version name for testing, as this is the default version reserved for the production application):
-```bash
 cd ..
 appcfg.py update . -V myversion 
 ```
@@ -39,4 +48,32 @@ If the deployment goes well, there should be no reported errors, and the output 
 
 After deployment, the version should be accessible at a URL based on the version name given:
 
-http://[version].vertnet-portal.appspot.com
+http://[myversion].vertnet-portal.appspot.com
+
+Once satisfied that the feature is ready for incorporation in the production application, make sure that you are in the branch, that it is up-to-date with any other changes that might have been committed:
+
+```bash
+git checkout feature/newfeature
+git pull
+git commit -a -m "Comment on my changes."
+git push origin feature/newfeature
+```
+
+Next, create a pull request for the feature, which is a request to have it reviewed and merged into the master branch if it passes review. In GitHub, go to the application at
+
+https://github.com/VertNet/webapp
+
+There will be a list of recently pushed branches, each with a "Compare & pull request" button. Click on the button for the branch you want merged. The resulting page allows you to review the changes, enter comments and send the pull request by clicking on the "Send pull request" button. Someone else should always review the pull request in best practice, and merge if the request looks sound. Merging can be done by looking at the pull request page, where there is a button to "Merge pull request" if there are no outstanding conflicts. The reviewer can make comments on this page if something needs to be changed, or comment and merge the pull request, saying what issue(s) it resolves.
+
+Once a branch is no longer needed, it can be removed using the following command:
+
+```bash
+git branch -D feature/newfeature
+git push origin --delete feature/newfeature 
+```
+
+Alternatively, you can delete the remote origin branch on GitHub on the application's branches list page:
+
+https://github.com/VertNet/webapp/branches
+
+Start the next feature by checking out master (or another branch in progress and following the same development pattern.
