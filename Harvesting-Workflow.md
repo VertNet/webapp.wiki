@@ -39,7 +39,7 @@ ec2-50-19-163-49.compute-1.amazonaws.com
 
 ssh into that instance using the key pair name, user ubuntu, and DNS entry:
 ```bash
-ssh -i ~/.ssh/vertnetjrw.pem ubuntu@ec2-50-19-163-49.compute-1.amazonaws.com
+ssh -i ~/.ssh/vn2013-12-17.pem ubuntu@[ec2-50-19-163-49].compute-1.amazonaws.com
 ```
 Once logged in, from the home directory, bootstrap the instance with software needed for harvest:
 ```bash
@@ -52,7 +52,8 @@ Question: There is also an ec2-bootstrap.sh on GitHub. What is that for?
 At this point there should be a folder called gulo. Make sure that has the latest code:
 ```bash
 cd gulo
-git pull origin develop
+git checkout develop
+git pull origin
 ```
 The default Amazon Machine Image (AMI) has two volumes, of 8GB and 40GB respectively. 40GB is not enough for a full harvest. As of 14 Nov 2013, with 108 resources and 9.5M records consisting of 21.14GB, 100GB of disk space was sufficient. If space is a problem during harvest, errors will occur such as the following:
 "ERROR: Resource http://ipt.vertnet.org:8080/ipt/resource.do?r=kstc_schmidt_birds (Failed to create directory within 10000 attempts (tried 1384385786425-0 to 1384385786425-9999))"
