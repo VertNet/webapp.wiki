@@ -78,7 +78,9 @@ use the authentication code for vertnet-project.
 Ready to harvest:
 ```
 cd gulo
-screen -m
+git checkout develop
+git pull
+(screen -m)
 lein repl
 ```
 when the repl comes up with the prompt:
