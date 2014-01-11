@@ -77,6 +77,7 @@ use the authentication code for vertnet-project.
 
 Ready to harvest:
 ```
+cd gulo
 screen -m
 lein repl
 ```
