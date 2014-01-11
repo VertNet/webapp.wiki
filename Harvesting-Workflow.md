@@ -79,7 +79,7 @@ Ready to harvest:
 ```
 cd gulo
 git checkout develop
-git pull
+git pull origin
 (screen -m)
 lein repl
 ```
