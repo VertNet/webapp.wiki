@@ -128,11 +128,12 @@ Check the table to be sure that the counts are all correct. Old IPTs were a prob
 One can detach/reattach screen to monitor progress as well as ssh in and out.
 
 One can monitor progress on Google Cloud Storage as well. Data will go to a folder with today's date in the form yyyy-mm-dd that can be accessed from the Google Cloud Storage Console:
-https://cloud.google.com/console#/project/apps~vertnet-portal/storage/vn-harvesting/data/2013-12-17/
+
+https://cloud.google.com/console/project/apps~vertnet-portal/storage/vertnet-harvesting/data/
 
 or with gsutil, using, for example: 
 ```bash
-gsutil du -ch gs://vn-harvesting/data/2013-12-17
+gsutil du -ch gs://vertnet-harvesting/data/2014-01-11
 ```
 
 Harvest should finish up with something like this:
