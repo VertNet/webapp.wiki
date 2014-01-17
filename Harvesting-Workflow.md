@@ -75,6 +75,11 @@ gsutil config
 ```
 use the authentication code for vertnet-project.
 
+If the harvest will be for a subset of resources, create a list of the access points for the resources in the file /home/ubuntu/resource_list.txt, where this file contains the list of URLs IPT resources. For example, 
+```bash
+http://ipt.vertnet.org:8080/ipt/resource.do?r=ccber_mammals. 
+```
+
 Ready to harvest:
 ```
 cd gulo
@@ -107,13 +112,9 @@ gulo.harvest=>
 
 Note the time if you want to track progress and then harvest:
 
-To harvest a list of resources from a file
+To harvest a list of resources from the resource_list.txt file:
 ```bash
 (harvest-all "/mnt/beast" :path-file "/home/ubuntu/resource_list.txt")
-```
-where resource_list.txt contains the list of URLs IPT resources. For example, 
-```bash
-http://ipt.vertnet.org:8080/ipt/resource.do?r=ccber_mammals. 
 ```
 
 To harvest all registered resources, sync the resource_staging table on CartoDB and populate the resource table at https://vertnet.cartodb.com/tables/resource. 
