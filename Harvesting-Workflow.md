@@ -73,7 +73,7 @@ Following the guidelines at https://developers.google.com/storage/docs/gsutil_in
 ```bash
 gsutil config
 ```
-use the authentication code for vertnet-project.
+use the authentication code for the project_id "vertnet-project".
 
 If the harvest will be for a subset of resources, create a list of the access points for the resources in the file /home/ubuntu/resource_list.txt, where this file contains the list of URLs IPT resources. For example, 
 ```bash
