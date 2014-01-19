@@ -1,5 +1,4 @@
-Indexing begins with data harvested (https://github.com/VertNet/webapp/wiki/Harvesting-Workflow) to Google Cloud Storage (https://cloud.google.com/console#/project/apps~vertnet-portal/storage/vn-harvest/data/).
-
+Indexing begins with data harvested (https://github.com/VertNet/webapp/wiki/Harvesting-Workflow) to Google Cloud Storage at https://cloud.google.com/console/project/apps~vertnet-portal/storage/vertnet-harvesting/data/.
 
 To run tests in App Engine on a development environment, install the latest Google App Engine.
 In the data folder, download and unzip a local datastore from https://www.dropbox.com/sh/hp4hfc4oe9e2z1y/xa9AdMA6Xn.
