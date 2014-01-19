@@ -6,6 +6,7 @@ In the data folder, download and unzip a local datastore from https://www.dropbo
 
 Clone or go into the VertNet/webapp project and get the latest:
 ```bash
+cd webapp
 git checkout master
 git pull
 ```
