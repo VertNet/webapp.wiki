@@ -134,7 +134,7 @@ https://cloud.google.com/console/project/apps~vertnet-portal/storage/vertnet-har
 
 or with gsutil, using, for example: 
 ```bash
-gsutil du -ch gs://vertnet-harvesting/data/2014-01-11
+gsutil ls gs://vertnet-harvesting/data/2014-01-19
 ```
 
 Harvest should finish up with something like this:
