@@ -155,9 +155,5 @@ You are using a deprecated alias, "setacl", for the "acl" command.
 Please use "acl" with the appropriate sub-command in the future. See
 "gsutil help acl" for details.
 ```
-Full harvest of 9522748 records from 108 resources took 4h20m on 14 Nov 2013. Number of records can be determined in SQL panel in CartoDB resource table by 
-```bash
-SELECT sum(count) from resource
-```
 
 Remember to Terminate the EC2 instance (https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:) and delete and associated volumes (https://console.aws.amazon.com/ec2/home?region=us-east-1#s=Volumes) in order to avoid incurring ongoing costs when the instance is not being used.
