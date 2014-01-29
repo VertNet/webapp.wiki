@@ -20,3 +20,9 @@ save file
 restart ./dev.sh
 ```
 
+
+To set an application to use a particular index, edit appengine_config.py (https://github.com/VertNet/webapp/blob/master/appengine_config.py#L40) with the desired index name:
+
+```bash
+            return 'index-2013-08-08'
+```
