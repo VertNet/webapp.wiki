@@ -50,6 +50,26 @@ After deployment, the version should be accessible at a URL based on the version
 
 http://[myversion].vertnet-portal.appspot.com
 
+If the application is not running, look in the App Engine Console log for errors. If there is an error such as 
+
+```bash
+Traceback (most recent call last):
+  File "/base/data/home/runtimes/python27/python27_lib/versions/1/google/appengine/runtime/wsgi.py", line 239, in Handle
+    handler = _config_handle.add_wsgi_middleware(self._LoadHandler())
+  File "/base/data/home/runtimes/python27/python27_lib/versions/1/google/appengine/api/lib_config.py", line 353, in __getattr__
+    self._update_configs()
+  File "/base/data/home/runtimes/python27/python27_lib/versions/1/google/appengine/api/lib_config.py", line 289, in _update_configs
+    self._registry.initialize()
+  File "/base/data/home/runtimes/python27/python27_lib/versions/1/google/appengine/api/lib_config.py", line 164, in initialize
+    import_func(self._modname)
+  File "/base/data/home/apps/s~vertnet-portal/tuco.373402616596125535/appengine_config.py", line 53, in <module>
+    auth = get_auth()
+  File "/base/data/home/apps/s~vertnet-portal/tuco.373402616596125535/appengine_config.py", line 32, in get_auth
+    auth = json.loads(open(path, "r").read())
+IOError: [Errno 2] No such file or directory: '/base/data/home/apps/s~vertnet-portal/tuco.373402616596125535/auth.txt'
+```
+
+you are likely missing the auth.txt file in the webapp folder, which takes care of authentication.
 Once satisfied that the feature is ready for incorporation in the production application, make sure that you are in the branch, that it is up-to-date with any other changes that might have been committed:
 
 ```bash
