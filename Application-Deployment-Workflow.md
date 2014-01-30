@@ -22,7 +22,7 @@ To test the changes in a particular version of the application (myversion in thi
 cd tools
 node r.js -o build.js
 cd ..
-appcfg.py update . -V myversion 
+appcfg.py update -V myversion . 
 ```
 
 You will be asked to enter a gmail address and password that has administrative rights to the application. To see if you have these rights, open the project dashboard at the following URL:
