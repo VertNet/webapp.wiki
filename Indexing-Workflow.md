@@ -49,6 +49,11 @@ Application: vertnet-portal
 Version: index
 https://appengine.google.com/logs?&app_id=s~vertnet-portal&version_id=index.372963992289942453#offset-ClI1MmQwOGRmYzAwZmYwNWQ2M2E1ZDQ2YjM2ZTAwMDE3MzdlNzY2NTcyNzQ2ZTY1NzQyZDcwNmY3Mjc0NjE2YzAwMDE2OTZlNjQ2NTc4MDAwMTAw
 
+Possible error:
+IOError: [Errno 2] No such file or directory: '/base/data/home/apps/s~vertnet-portal/tuco.373419971726177055/vertnet/service/cdbkey.txt
+
+The file vertnet/service/sdbket.txt the key file to authenticate communication with CartoDB.
+
 Example finished index when mapreduce job says "Success":
 
 https://appengine.google.com/search/documents?app_id=s~vertnet-portal&version_id=index.372963992289942453&indexname=dwc&namespace=index-2014-01-10
