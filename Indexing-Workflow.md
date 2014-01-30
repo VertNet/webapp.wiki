@@ -55,3 +55,6 @@ https://appengine.google.com/search/documents?app_id=s~vertnet-portal&version_id
 
 Changing the index in the running app:
 https://github.com/VertNet/webapp/blob/master/appengine_config.py#L40
+
+References:
+Google App Engine Index Building - https://developers.google.com/appengine/articles/index_building
