@@ -90,7 +90,7 @@ lein repl
 ```
 when the repl comes up with the prompt:
 ```bash
-(use 'gulo.harvest)
+user=> (use 'gulo.harvest)
 ```
 There will be an error that does not matter:
 ```bash
@@ -102,7 +102,7 @@ user=>
 ```
 Enter
 ```bash
-(in-ns 'gulo.harvest)
+user=>(in-ns 'gulo.harvest)
 ```
 response will be:
 ```bash
@@ -114,17 +114,17 @@ Note the time if you want to track progress and then harvest:
 
 To harvest a list of resources from the resource_list.txt file:
 ```bash
-(harvest-all "/mnt/beast" :path-file "/home/ubuntu/resource_list.txt")
+gulo.harvest=>(harvest-all "/mnt/beast" :path-file "/home/ubuntu/resource_list.txt")
 ```
 
 To harvest all registered resources, sync the resource_staging table on CartoDB and populate the resource table at https://vertnet.cartodb.com/tables/resource. 
 ```bash
-(sync-resource-table)
+gulo.harvest=>(sync-resource-table)
 ```
 Check the table to be sure that the counts are all correct. Old IPTs were a problem getting metadata at one point. There was no count problem 14 Nov 2013. If there is a problem, set the counts in the resource table to be in accord with the counts in IPT source.
 
 ```bash
-(harvest-all "/mnt/beast")
+gulo.harvest=>(harvest-all "/mnt/beast")
 ```
 One can detach/reattach screen to monitor progress as well as ssh in and out.
 
