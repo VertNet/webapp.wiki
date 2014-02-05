@@ -13,9 +13,47 @@ http://index.vertnet-portal.appspot.com/mapreduce/detail?mapreduce_id=1579044092
 "Error harvesting" "http://danbif.au.dk/ipt/resource.do?r=aves_tanza" "The archive given is a folder with more or less than 1 data files having a txt or csv suffix"
 "ERROR: Resource http://danbif.au.dk/ipt/resource.do?r=aves_tanza (The archive given is a folder with more or less than 1 data files having a txt or csv suffix)"
 
-2014-01-19 123 resources ? records. 9265308 mapper-calls ().
+2014-01-19 123 resources  records. 9265308 mapper-calls ().
 SUCCESSFUL (omits http://danbif.au.dk/ipt/resource.do?r=aves_tanza)
 Index Log:
 http://index.vertnet-portal.appspot.com/mapreduce/detail?mapreduce_id=157897405661548EC449C
 
+This job didn't finalize.
 
+From the logs: http://goo.gl/Fik6gi
+2014-02-05 05:34:27.270 /mr/finalize 500 360ms 0kb AppEngine-Google; (+http://code.google.com/appengine) module=default version=index
+0.1.0.2 - - [05/Feb/2014:05:34:27 -0800] "POST /mr/finalize HTTP/1.1" 500 329 "http://index.vertnet-portal.appspot.com/mapreduce/controller_callback/157897405661548EC449C" "AppEngine-Google; (+http://code.google.com/appengine)" "index.vertnet-portal.appspot.com" ms=361 cpu_ms=42 cpm_usd=0.000037 queue_name=default task_name=13969085809212968902 app_engine_release=1.8.9 instance=00c61b117c3a877f86c9fbfd083084ca68e57440
+I 2014-02-05 05:34:27.196
+Finalizing index job for resource vertnet-harvesting/data/2014-01-19*
+E 2014-02-05 05:34:27.205
+ApplicationError: 105 
+Traceback (most recent call last):
+  File "/base/data/home/runtimes/python27/python27_lib/versions/third_party/webapp2-2.3/webapp2.py", line 1511, in __call__
+    rv = self.handle_exception(request, response, e)
+  File "/base/data/home/runtimes/python27/python27_lib/versions/third_party/webapp2-2.3/webapp2.py", line 1505, in __call__
+    rv = self.router.dispatch(request, response)
+  File "/base/data/home/runtimes/python27/python27_lib/versions/third_party/webapp2-2.3/webapp2.py", line 1253, in default_dispatcher
+    return route.handler_adapter(request, response)
+  File "/base/data/home/runtimes/python27/python27_lib/versions/third_party/webapp2-2.3/webapp2.py", line 1077, in __call__
+    return handler.dispatch()
+  File "/base/data/home/runtimes/python27/python27_lib/versions/third_party/webapp2-2.3/webapp2.py", line 547, in dispatch
+    return self.handle_exception(e, self.app.debug)
+  File "/base/data/home/runtimes/python27/python27_lib/versions/third_party/webapp2-2.3/webapp2.py", line 545, in dispatch
+    return method(*args, **kwargs)
+  File "/base/data/home/apps/s~vertnet-portal/index.372963992289942453/admin.py", line 51, in mapreduce_finalize
+    files.finalize(job.write_path)
+  File "/base/data/home/runtimes/python27/python27_lib/versions/1/google/appengine/api/files/file.py", line 567, in finalize
+    f = open(filename, 'a', exclusive_lock=True, content_type=content_type)
+  File "/base/data/home/runtimes/python27/python27_lib/versions/1/google/appengine/api/files/file.py", line 520, in open
+    exclusive_lock=exclusive_lock)
+  File "/base/data/home/runtimes/python27/python27_lib/versions/1/google/appengine/api/files/file.py", line 276, in __init__
+    self._open()
+  File "/base/data/home/runtimes/python27/python27_lib/versions/1/google/appengine/api/files/file.py", line 423, in _open
+    self._make_rpc_call_with_retry('Open', request, response)
+  File "/base/data/home/runtimes/python27/python27_lib/versions/1/google/appengine/api/files/file.py", line 427, in _make_rpc_call_with_retry
+    _make_call(method, request, response)
+  File "/base/data/home/runtimes/python27/python27_lib/versions/1/google/appengine/api/files/file.py", line 252, in _make_call
+    _raise_app_error(e)
+  File "/base/data/home/runtimes/python27/python27_lib/versions/1/google/appengine/api/files/file.py", line 177, in _raise_app_error
+    raise ExistenceError(e)
+ExistenceError: ApplicationError: 105 
