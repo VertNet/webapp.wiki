@@ -1,4 +1,5 @@
 2014-02-06 126 resources, 10M? records, shard_count=32 processing_rate=100, 2d 5h?
+http://tuco.vertnet-portal.appspot.com/mr/indexall?shard_count=32&path=vertnet-harvesting/data/2014-02-06*
 SUCCESSFUL (omits http://danbif.au.dk/ipt/resource.do?r=aves_tanza and http://danbif.au.dk/ipt/resource.do?r=amphibians)
 Index Log:
 http://tuco.vertnet-portal.appspot.com/mapreduce/detail?mapreduce_id=157881771083698067408
