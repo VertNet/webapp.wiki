@@ -1,8 +1,11 @@
-Harvesting begins with the content of the resource_staging table in CartoDB. This table is updated manually as new resources become harvestable.
+Harvesting begins with the content of the resource_staging table in CartoDB. This table is updated manually as new resources become harvestable. The table is used by gulo to harvest metadata from the urls of IPTs (ipt=true) and construct the resource table in CartoDB, from which the harvest is done and from which the portal stats derive.
+
 CartoDB user: vertnet
 https://vertnet.cartodb.com/tables/resource_staging/
+https://vertnet.cartodb.com/tables/resource/
 
-Resources not in IPT have IPT=false in this table. NOTE: This should be deprecated. We will harvest only from IPTs. We have a private unregistered IPT for Darwin Core Archives that aren't served in an IPT otherwise. This IPT will be used only for the VertNet publishing workflow.
+
+***
 
 If not done previously, download and install EC2 API Tools from 
 http://aws.amazon.com/developertools/351
@@ -20,12 +23,18 @@ chmod 0600 ~/.ssh/vn2013-12-17.pem
 For further reference see:
 http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
 
-Use this new Key pair name (vn2013-12-17 in the following example) to launch an instance of the image ami-5cebac35 created specifically for harvesting:
+***
+
+Use this key pair (vn2013-12-17 in the following example) to launch an instance of the image ami-5cebac35 created specifically for harvesting:
 ```bash
 ec2-run-instances ami-5cebac35 -n 1 -k vn2013-12-17 --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
 ```
 
-Make note of the charges on the EC2 account in order to get the difference after harvesting (https://portal.aws.amazon.com/gp/aws/developer/account?ie=UTF8&action=activity-summary). Note charges are for instance time, mostly, at $0.45 per hour.
+Make note of the charges on the EC2 account in order to get the difference after harvesting. Note charges are for instance time, mostly, at $0.45 per hour.
+
+https://portal.aws.amazon.com/gp/aws/developer/account?ie=UTF8&action=activity-summary
+
+
 Confirm the instance is running at:
 
 https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:
