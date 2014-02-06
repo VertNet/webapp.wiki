@@ -1,24 +1,13 @@
-Full harvest of 9522748 records from 108 resources took 4h20m on 14 Nov 2013. Number of records in the original Darwin Core archives can be determined after harvest in the SQL panel in the CartoDB resource table by:
-
-```bash
-SELECT sum(count) from resource
-```
-
-2014-01-11 124 resources 10379768 records. 8518105 mapper-calls
-FAILED
-This harvest did not complete successfully because of the following error:
+2014-02-06 126 resources, 10M? records, shard_count=32 processing_rate=100, 2d 5h?
+SUCCESSFUL (omits http://danbif.au.dk/ipt/resource.do?r=aves_tanza and http://danbif.au.dk/ipt/resource.do?r=amphibians)
 Index Log:
-http://index.vertnet-portal.appspot.com/mapreduce/detail?mapreduce_id=157904409240358332B7B
+http://tuco.vertnet-portal.appspot.com/mapreduce/detail?mapreduce_id=157881771083698067408
 
-"Error harvesting" "http://danbif.au.dk/ipt/resource.do?r=aves_tanza" "The archive given is a folder with more or less than 1 data files having a txt or csv suffix"
-"ERROR: Resource http://danbif.au.dk/ipt/resource.do?r=aves_tanza (The archive given is a folder with more or less than 1 data files having a txt or csv suffix)"
-
-2014-01-19 123 resources  records. 9265308 mapper-calls ().
+2014-01-19 123 resources, 9265308 records, shard_count=8 processing_rate=100, 2d 5h
 SUCCESSFUL (omits http://danbif.au.dk/ipt/resource.do?r=aves_tanza)
 Index Log:
 http://index.vertnet-portal.appspot.com/mapreduce/detail?mapreduce_id=157897405661548EC449C
-
-This job didn't finalize.
+This job didn't finalize. No index was created.
 
 From the logs: http://goo.gl/Fik6gi
 2014-02-05 05:34:27.270 /mr/finalize 500 360ms 0kb AppEngine-Google; (+http://code.google.com/appengine) module=default version=index
@@ -57,3 +46,18 @@ Traceback (most recent call last):
   File "/base/data/home/runtimes/python27/python27_lib/versions/1/google/appengine/api/files/file.py", line 177, in _raise_app_error
     raise ExistenceError(e)
 ExistenceError: ApplicationError: 105 
+
+2014-01-11 124 resources 10379768 records. 8518105 mapper-calls
+FAILED
+This harvest did not complete successfully because of the following error:
+Index Log:
+http://index.vertnet-portal.appspot.com/mapreduce/detail?mapreduce_id=157904409240358332B7B
+
+"Error harvesting" "http://danbif.au.dk/ipt/resource.do?r=aves_tanza" "The archive given is a folder with more or less than 1 data files having a txt or csv suffix"
+"ERROR: Resource http://danbif.au.dk/ipt/resource.do?r=aves_tanza (The archive given is a folder with more or less than 1 data files having a txt or csv suffix)"
+
+2013-11-14 Full harvest of 9522748 records from 108 resources took 4h20m on 14 Nov 2013. Number of records in the original Darwin Core archives can be determined after harvest in the SQL panel in the CartoDB resource table by:
+
+```bash
+SELECT sum(count) from resource
+```
