@@ -62,7 +62,7 @@ https://appengine.google.com/search/indexes?&app_id=s~vertnet-portal&version_id=
 Specific index search page:
 https://appengine.google.com/search/documents?app_id=s~vertnet-portal&version_id=indexer&indexname=dwc&namespace=index-2014-02-06
 
-### Deleting a resource from an index
+## Deleting a resource from an index
 Deleting a resource does not delete an index, even if it is the last resource in the index, it just deletes all documents for the resource in the index. To delete, we pass an “id” parameter, which is the prefix to all the resource document ids in the index. This id is constructed from the orgname and title columns of the resource table in CartoDB as (orgname slug/title slug). For example, for the orgname "Schmidt Museum of Natural History, Emporia State University" and title "Schmidt Museum of Natural History_Mammals" in the resource table, the id would be:
 
 schmidt-museum-of-natural-history-emporia-state-university/schmidt-museum-of-natural-history-mammals
