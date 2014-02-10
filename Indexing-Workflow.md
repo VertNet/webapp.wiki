@@ -1,5 +1,84 @@
-Indexing begins with data harvested (https://github.com/VertNet/webapp/wiki/Harvesting-Workflow) to Google Cloud Storage at https://cloud.google.com/console/project/apps~vertnet-portal/storage/vertnet-harvesting/data/.
+# Harvest First
+Indexing begins with data harvested (https://github.com/VertNet/webapp/wiki/Harvesting-Workflow) to Google Cloud Storage at:
 
+https://cloud.google.com/console/project/apps~vertnet-portal/storage/vertnet-harvesting/data/ 
+
+The harvester automatically makes a folder named for the date the harvest was begun, such as:
+
+https://cloud.google.com/console/project/apps~vertnet-portal/storage/vertnet-harvesting/data/2014-02-06/
+
+Folders are made for each harvested resource using a concatenation of the resource short name from the IPT and a UUID generated during harvest, to create a folder of the form:
+
+https://cloud.google.com/console/project/apps~vertnet-portal/storage/vertnet-harvesting/data/2014-02-06/uta_herps-ab66591b-c17a-47b7-86e7-a6843e602c9b/
+
+Within the folder for the resource are one or more files that have been split into 10000 or less records and prepared for indexing from the original Darwin Core Archive. These files have the usual names from a split command (aa, ab, ac, etc.).
+
+# Then Index
+## Index all resources in a harvest
+To index everything in a given harvest directory, run:
+
+http://indexer.vertnet-portal.appspot.com/mr/indexall?path=vertnet-harvesting/data/2014-01-11*
+
+tells the application to create an index using all resources found in the Google Cloud Storage path vertnet-harvesting/data/2014-01-11. Notice the "*" at the end to recursively index all of the files within that path.
+
+## Index one resource
+A specific resource can be indexed by adding the path to the harvested folder for the resource, the number of shards to use, the namespace for the resulting index, and the index_name as follows:
+
+http://indexer.vertnet-portal.appspot.com/index-gcs-path?gcs_path=vertnet-harvesting/data/2014-02-06/utep_verts-6b4327e6-42d0-436a-b0e0-e81fddc60c73/*&shard_count=6&namespace=index-2014-02-06&index_name=dwc
+
+The indexing task can be optimized by setting the shard_count equal to the number of folders within the given resource folder. This will assign a shard per file. You may not get as many shards as you request. Not yet sure why that is. If you do have one shard per file (where all but the last file have 10000 records in them), the job will usually finish within about 20 minutes.
+
+### Monitoring the index job
+The following URL will show the status of the mapreduce tasks for the indexer application:
+
+http://indexer.vertnet-portal.appspot.com/mapreduce/status
+
+### Monitoring the logs of the indexing job
+In App Engine, the indexing job can be monitored for errors by visiting the URL for the indexer version of the vertnet-portal application in the App Engine Dashboard at:
+
+https://appengine.google.com/logs?app_id=s~vertnet-portal&version_id=indexer.373639464546112887&severity_level_override=0&severity_level=3&tz=America%2FArgentina%2FBuenos_Aires&filter=&filter_type=regex&date_type=now&date=2014-02-09&time=21%3A43%3A35&limit=20
+
+The mapreduce status page for the job includes the parameters sent to the job (shard_count, processing_rate, resource, index_name, and namespace). It also shows the number of records processed as "mapper_calls" and the status of individual shards and the job as a whole.
+
+### Possible errors
+There are several common errors. The following error appears if the application was deployed without a CartoDB key:
+IOError: [Errno 2] No such file or directory: '/base/data/home/apps/s~vertnet-portal/tuco.373419971726177055/vertnet/service/cdbkey.txt
+
+The file vertnet/service/cdbkey.txt is needed to authenticate communication with CartoDB for the vertnet user. Get a copy of the file from an authorized administrator.
+
+The following error appears if the application was deployed without an App Engine authorization file:
+IOError: [Errno 2] No such file or directory: '/Users/tuco/Projects/VertNet/webapp/auth.txt'
+The file webapp/auth.txt is needed to authenticate communication with App Engine the admin user. Get a copy of the file from an authorized administrator.
+
+The following error appears when App Engine has a glitch. Usually App Engine rcovers from this gracefully by retrying (assumption):
+Put #0 failed for doc centennial-museum/utep-vertebrates/081330e7-7974-41cb-9dde-762f2a0b8183 (Transient error, please try again.)
+
+### Searching the index
+As and after indexing occurs, queries can be made on the index to see if records are being added. To do so, in the App Engine Console, select Text Search, then enter the namespace for the index and click on "Refresh indexes", then select the index_name from the resulting list. 
+
+Index namespace page:
+https://appengine.google.com/search/indexes?&app_id=s~vertnet-portal&version_id=index.373657023138207252
+
+Specific index search page:
+https://appengine.google.com/search/documents?app_id=s~vertnet-portal&version_id=indexer&indexname=dwc&namespace=index-2014-02-06
+
+### Deleting a resource from an index
+Deleting a resource does not delete an index, even if it is the last resource in the index, it just deletes all documents for the resource in the index. To delete, we pass an “id” parameter, which is the prefix to all the resource document ids in the index. This id is constructed from the orgname and title columns of the resource table in CartoDB as (orgname slug/title slug). For example, for the orgname "Schmidt Museum of Natural History, Emporia State University" and title "Schmidt Museum of Natural History_Mammals" in the resource table, the id would be:
+
+schmidt-museum-of-natural-history-emporia-state-university/schmidt-museum-of-natural-history-mammals
+
+The URL to delete the resource from the index runs a task queue:
+
+http://indexer.vertnet-portal.appspot.com/index-delete-resource?id=schmidt-museum-of-natural-history-emporia-state-university/schmidt-museum-of-natural-history-mammals&index_name=dwc&namespace=index-2014-02-06
+
+## Using an index
+To set an application to use a particular index, edit appengine_config.py (https://github.com/VertNet/webapp/blob/master/appengine_config.py#L40) with the desired index name:
+
+```bash
+            return 'index-2014-02-06'
+```
+
+# Testing in a Dev Environment
 To run tests in App Engine on a development environment, install the latest Google App Engine.
 In the data folder, download and unzip a local datastore from https://www.dropbox.com/sh/hp4hfc4oe9e2z1y/xa9AdMA6Xn.
 
@@ -20,46 +99,5 @@ save file
 restart ./dev.sh
 ```
 
-
-To set an application to use a particular index, edit appengine_config.py (https://github.com/VertNet/webapp/blob/master/appengine_config.py#L40) with the desired index name:
-
-```bash
-            return 'index-2013-08-08'
-```
-
-
-The code for the index request handler can be found in admin.py
-
-Running the index job:
-
-http://index.vertnet-portal.appspot.com/mr/indexall?path=vertnet-harvesting/data/2014-01-11*
-
-tells the application to create an index using all resources found in the Google Cloud Storage path vertnet-harvesting/data/2014-01-11.
-
-A specific resource can be indexed by adding the path to the harvested folder as follows:
-
-http://index.vertnet-portal.appspot.com/mr/indexall?path=vertnet-harvesting/data/2014-01-11/birdsnonpasserines-40772d5b-3659-4ac1-b7f1-05fa335154a8*
-
-Monitoring the index job:
-http://index.vertnet-portal.appspot.com/mapreduce/status
-
-Monitoring the logs of the indexing job:
-AppEngine
-Application: vertnet-portal
-Version: index
-https://appengine.google.com/logs?&app_id=s~vertnet-portal&version_id=index.372963992289942453#offset-ClI1MmQwOGRmYzAwZmYwNWQ2M2E1ZDQ2YjM2ZTAwMDE3MzdlNzY2NTcyNzQ2ZTY1NzQyZDcwNmY3Mjc0NjE2YzAwMDE2OTZlNjQ2NTc4MDAwMTAw
-
-Possible error:
-IOError: [Errno 2] No such file or directory: '/base/data/home/apps/s~vertnet-portal/tuco.373419971726177055/vertnet/service/cdbkey.txt
-
-The file vertnet/service/sdbket.txt the key file to authenticate communication with CartoDB.
-
-Example finished index when mapreduce job says "Success":
-
-https://appengine.google.com/search/documents?app_id=s~vertnet-portal&version_id=index.372963992289942453&indexname=dwc&namespace=index-2014-01-10
-
-Changing the index in the running app:
-https://github.com/VertNet/webapp/blob/master/appengine_config.py#L40
-
-References:
+# References:
 Google App Engine Index Building - https://developers.google.com/appengine/articles/index_building
