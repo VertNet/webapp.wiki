@@ -14,10 +14,14 @@ https://cloud.google.com/console/project/apps~vertnet-portal/storage/vertnet-har
 Within the folder for the resource are one or more files that have been split into 10000 or less records and prepared for indexing from the original Darwin Core Archive. These files have the usual names from a split command (aa, ab, ac, etc.).
 
 # Then Index
+Indexing is in its own code repository at the following URL:
+
+https://github.com/VertNet/dwc-indexer
+
 ## Index all resources in a harvest
 To index everything in a given harvest directory, run:
 
-http://indexer.vertnet-portal.appspot.com/mr/indexall?path=vertnet-harvesting/data/2014-01-11*
+http://indexer.vertnet-portal.appspot.com/index-gcs-path?gcs_path=vertnet-harvesting/data/2014-02-06/*&shard_count=32&namespace=index-2014-02-06&index_name=dwc
 
 tells the application to create an index using all resources found in the Google Cloud Storage path vertnet-harvesting/data/2014-01-11. Notice the "*" at the end to recursively index all of the files within that path.
 
