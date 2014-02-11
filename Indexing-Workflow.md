@@ -99,17 +99,17 @@ Remove the dwc-indexer/storage folder completely. Then run the dwc-indexer appli
 dev_appserver.py --storage_path=./storage .
 ```
 
-To process the files in local test data source (snippets of 10 records or less of harvested data), open browser to:
+To process the snippets of 10 records or less of harvested data files in the dwc directory into the local data store, open browser to:
 
 http://localhost:8080/bootstrap-gcs
 
-This will process files in the dwc folder to storage and open the browser to the local blobstore where they are saved at
+The processed data populate the storage directory and the finished bootstrap process will open the browser to the local blobstore where they are saved at
 
 http://localhost:8000/blobstore
 
-To index the bootstrapped data, open browser to:
+To index the bootstrapped data, use the index_name 'dwc' and namespace 'dwcns' to match the default settings that allow the index to be used in the local portal. Index by opening the browser to:
 
-http://localhost:8080/index-gcs-path?index_name=dwc&namespace=index-2014-02-11&gcs_path=vn-harvest/*
+http://localhost:8080/index-gcs-path?index_name=dwc&namespace=dwcns&gcs_path=vn-harvest/*
 
 Check the status of the indexing job from 
 
@@ -117,7 +117,7 @@ http://localhost:8080/mapreduce/status
 
 and you can also monitor it in the dev_appserver terminal window. When the MR job finishes successfully, look at the data in the search interface for the index namespace. For example,
 
-http://localhost:8000/search?namespace=index-2014-02-11
+http://localhost:8000/search?namespace=dwcns
 
 Stop the dwc-indexer app using CTRL-C in the dev_appserver terminal window.
 
