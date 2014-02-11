@@ -84,24 +84,59 @@ To set an application to use a particular index, edit appengine_config.py (https
 
 # Testing in a Dev Environment
 To run tests in App Engine on a development environment, install the latest Google App Engine.
-In the data folder, download and unzip a local datastore from https://www.dropbox.com/sh/hp4hfc4oe9e2z1y/xa9AdMA6Xn.
 
-Clone or go into the VertNet/webapp project and get the latest:
+In the dwc-indexer directory, get the latest for the branch you are testing. For example,
+
+```bash
+cd dwc-indexer
+git checkout feature/verbatimrecord
+git pull origin feature/verbatimrecord
+```
+
+Remove the dwc-indexer/storage folder completely. Then run the dwc-indexer application locally:
+
+```bash
+dev_appserver.py --storage_path=./storage .
+```
+
+To process the files in local test data source (snippets of 10 records or less of harvested data), open browser to:
+
+http://localhost:8080/bootstrap-gcs
+
+This will process files in the dwc folder to storage and open the browser to the local blobstore where they are saved at
+
+http://localhost:8000/blobstore
+
+To index the bootstrapped data, open browser to:
+
+http://localhost:8080/index-gcs-path?index_name=dwc&namespace=index-2014-02-11&gcs_path=vn-harvest/*
+
+Check the status of the indexing job from 
+
+http://localhost:8080/mapreduce/status 
+
+and you can also monitor it in the dev_appserver terminal window. When the MR job finishes successfully, look at the data in the search interface for the index namespace. For example,
+
+http://localhost:8000/search?namespace=index-2014-02-11
+
+Stop the dwc-indexer app using CTRL-C in the dev_appserver terminal window.
+
+To use the newly created index in a portal running locally, either clone the webapp repository or check out the latest:
+
 ```bash
 cd webapp
 git checkout master
-git pull
+git pull origin master
 ```
-Get the latest of any branch to test:
+
+Run the portal locally:
+
 ```bash
-get checkout feature/index
-vi app-dev.yaml
-add rule
-- url: /mr.*
-  script: admin.handler
-save file
-restart ./dev.sh
+dev_appserver.py --storage_path=../dwc-indexer/storage .
 ```
+
+Open browser to test the portal locally:
+http://localhost:8080
 
 # References:
 Google App Engine Index Building - https://developers.google.com/appengine/articles/index_building
