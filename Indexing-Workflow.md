@@ -21,14 +21,14 @@ https://github.com/VertNet/dwc-indexer
 ## Index all resources in a harvest
 To index everything in a given harvest directory, run:
 
-http://indexer.vertnet-portal.appspot.com/index-gcs-path?gcs_path=vertnet-harvesting/data/2014-02-06/*&shard_count=32&namespace=index-2014-02-06&index_name=dwc
+http://indexer.vertnet-portal.appspot.com/index-gcs-path?gcs_path=vertnet-harvesting/data/2014-02-06/*&shard_count=32&namespace=[example:index-2014-02-06]&index_name=dwc
 
-tells the application to create an index using all resources found in the Google Cloud Storage path vertnet-harvesting/data/2014-01-11. Notice the "*" at the end to recursively index all of the files within that path.
+tells the application to create an index named dwc in the namespace given using all resources found in the Google Cloud Storage path vertnet-harvesting/data/2014-01-11. Notice the "*" at the end to recursively index all of the files within that path.
 
 ## Index one resource
 A specific resource can be indexed by adding the path to the harvested folder for the resource, the number of shards to use, the namespace for the resulting index, and the index_name as follows:
 
-http://indexer.vertnet-portal.appspot.com/index-gcs-path?gcs_path=vertnet-harvesting/data/2014-02-06/utep_verts-6b4327e6-42d0-436a-b0e0-e81fddc60c73/*&shard_count=6&namespace=index-2014-02-06&index_name=dwc
+http://indexer.vertnet-portal.appspot.com/index-gcs-path?gcs_path=vertnet-harvesting/data/2014-02-06/utep_verts-6b4327e6-42d0-436a-b0e0-e81fddc60c73/*&shard_count=6&namespace=[example:index-2014-02-06]&index_name=dwc
 
 The indexing task can be optimized by setting the shard_count equal to the number of folders within the given resource folder. This will assign a shard per file. You may not get as many shards as you request. Not yet sure why that is. If you do have one shard per file (where all but the last file have 10000 records in them), the job will usually finish within about 20 minutes.
 
@@ -40,7 +40,7 @@ http://indexer.vertnet-portal.appspot.com/mapreduce/status
 ### Monitoring the logs of the indexing job
 In App Engine, the indexing job can be monitored for errors by visiting the URL for the indexer version of the vertnet-portal application in the App Engine Dashboard at:
 
-https://appengine.google.com/logs?app_id=s~vertnet-portal&version_id=indexer.373639464546112887&severity_level_override=0&severity_level=3&tz=America%2FArgentina%2FBuenos_Aires&filter=&filter_type=regex&date_type=now&date=2014-02-09&time=21%3A43%3A35&limit=20
+https://appengine.google.com/logs?app_id=s~vertnet-portal&version_id=indexer.373639464546112887&severity_level_override=0&severity_level=3&filter=&filter_type=regex&date_type=now
 
 The mapreduce status page for the job includes the parameters sent to the job (shard_count, processing_rate, resource, index_name, and namespace). It also shows the number of records processed as "mapper_calls" and the status of individual shards and the job as a whole.
 
@@ -73,7 +73,7 @@ schmidt-museum-of-natural-history-emporia-state-university/schmidt-museum-of-nat
 
 The URL to delete the resource from the index runs a task queue:
 
-http://indexer.vertnet-portal.appspot.com/index-delete-resource?id=schmidt-museum-of-natural-history-emporia-state-university/schmidt-museum-of-natural-history-mammals&index_name=dwc&namespace=index-2014-02-06
+http://indexer.vertnet-portal.appspot.com/index-delete-resource?id=schmidt-museum-of-natural-history-emporia-state-university/schmidt-museum-of-natural-history-mammals&index_name=dwc&namespace=[example:index-2014-02-06]
 
 ## Using an index
 To set an application to use a particular index, edit appengine_config.py (https://github.com/VertNet/webapp/blob/master/appengine_config.py#L40) with the desired index name:
@@ -82,7 +82,7 @@ To set an application to use a particular index, edit appengine_config.py (https
             return 'index-2014-02-06'
 ```
 
-# Testing in a Dev Environment
+# Testing in a Development Environment
 To run tests in App Engine on a development environment, install the latest Google App Engine.
 
 In the dwc-indexer directory, get the latest for the branch you are testing. For example,
