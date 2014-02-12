@@ -55,6 +55,11 @@ Similary for NOT+country:Republic+of+the+Philippines
 http://localhost:8000/search/index?index=dwc&query=NOT+country%3ARepublic+of+the+Philippines%0D%0A&namespace=dwcns
 
 returns only records with country:Republic of the Philippines
+
+### country:"United States"
+http://localhost:8000/search/index?index=dwc&query=country%3A%22United+States%22%0D%0A&namespace=dwcns
+returns countries matching "United States". country in an App Engine AtomField, matching the entire contents, which must be quoted if it contains white space.
+
 ### genus:Hypocryptadius
 http://index.vertnet-portal.appspot.com/search?q=genus:Hypocryptadius
 
