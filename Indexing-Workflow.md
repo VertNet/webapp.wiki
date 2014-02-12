@@ -115,7 +115,11 @@ Check the status of the indexing job from
 
 http://localhost:8080/mapreduce/status 
 
-and you can also monitor it in the dev_appserver terminal window. When the MR job finishes successfully, look at the data in the search interface for the index namespace. For example,
+and you can also monitor it in the dev_appserver terminal window. When the MR job finishes successfully, the dev_appserver terminal window will display an INFO message similar to this:
+
+INFO     2014-02-12 14:31:43,094 module.py:617] default: "POST /mapreduce/finalizejob_callback/15787653733484AD05D5F HTTP/1.1" 200 -
+
+look at the data in the search interface for the index namespace. For example,
 
 http://localhost:8000/search?namespace=dwcns
 
