@@ -136,7 +136,7 @@ git pull origin master
 Run the portal locally:
 
 ```bash
-dev_appserver.py --storage_path=../dwc-indexer/storage .
+dev_appserver.py --storage_path=../dwc-indexer/storage ./app-dev.yaml
 ```
 
 Open browser to test the portal locally:
