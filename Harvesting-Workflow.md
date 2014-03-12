@@ -88,7 +88,7 @@ The default Amazon Machine Image (AMI) has two volumes, of 8GB and 40GB respecti
 "ERROR: Resource http://ipt.vertnet.org:8080/ipt/resource.do?r=kstc_schmidt_birds (Failed to create directory within 10000 attempts (tried 1384385786425-0 to 1384385786425-9999))"
 IllegalStateException Failed to create directory within 10000 attempts (tried 1384385786425-0 to 1384385786425-9999)  com.google.common.io.Files.createTempDir (Files.java:443)
 
-To avoid this, before harvesting, create a new volume with enough space in the EC2 console in the Volumes panel, create volume. It must use the same region as the instance. Standard configuration, no snapshot. Attach it. Determine the attachment location in /dev, something like /dev/sdf or /dev/xvdf.
+To avoid this, before harvesting, create a new volume with enough space in the EC2 console in the Volumes panel, create volume. It must use the same region as the instance. Standard configuration, no snapshot. Attach it to the instance you created. Determine the attachment location in /dev such as /dev/xvdf.
 Make the file system on the drive and mount it with owner ubuntu:
 ```bash
 sudo mkfs -t ext3 /dev/xvdf
