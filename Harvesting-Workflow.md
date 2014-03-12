@@ -9,9 +9,12 @@ https://vertnet.cartodb.com/tables/resource/
 ### EC2 Tools and Authorization (one-time)
 If not done previously, download and install EC2 API Tools from 
 http://aws.amazon.com/developertools/351
+
 http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/SettingUp_CommandLine.html
 
-Set up the access keys in ~/.bashrc and paths in ~/.bash_profile.
+http://docs.aws.amazon.com/AWSEC2/latest/CommandLineReference/set-up-ec2-cli-linux.html
+
+Set up the access keys (AWS_ACCESS_KEY and AWS_SECRET_KEY) in ~/.bashrc and paths in ~/.bash_profile.
 
 Login to Amazon Elastic Compute Console at: 
 https://console.aws.amazon.com/ec2/v2/home?region=us-east-1
@@ -24,9 +27,26 @@ For further reference see:
 http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
 
 ### Harvesting using EC2
+Make sure that the environment is set up with variable AWS_ACCESS_KEY and AWS_SECRET_KEY in ~/.bashrc similar to the following:
+
+```bash
+export AWS_ACCESS_KEY=YOURAWSACCESSKEYHERE
+export AWS_SECRET_KEY=YOURAWSSECRETKEYHERE
+```
+
 Use a valid key pair (vn2013-12-17 in the following example; see above) to launch an instance of the image ami-5cebac35 created specifically for harvesting:
 ```bash
 ec2-run-instances ami-5cebac35 -n 1 -k vn2013-12-17 --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
+```
+
+If you get an error such as the following, 
+```bash
+Missing argument for option:O (use -h for usage)
+```
+the access key variables have not been sourced. Make sure the variables are in ~./bashrc and then
+
+```bash
+source ~./bashrc
 ```
 
 Make note of the charges on the EC2 account in order to get the difference after harvesting. Note charges are for instance time, mostly, at $0.45 per hour.
