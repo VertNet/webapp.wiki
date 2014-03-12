@@ -6,9 +6,6 @@ https://vertnet.cartodb.com/tables/resource_staging/
 
 https://vertnet.cartodb.com/tables/resource/
 
-
-***
-
 ### EC2 Tools and Authorization (one-time)
 If not done previously, download and install EC2 API Tools from 
 http://aws.amazon.com/developertools/351
@@ -26,9 +23,8 @@ chmod 0600 ~/.ssh/vn2013-12-17.pem
 For further reference see:
 http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
 
-***
-
-Use this key pair (vn2013-12-17 in the following example) to launch an instance of the image ami-5cebac35 created specifically for harvesting:
+### Harvesting using EC2
+Use a valid key pair (vn2013-12-17 in the following example; see above) to launch an instance of the image ami-5cebac35 created specifically for harvesting:
 ```bash
 ec2-run-instances ami-5cebac35 -n 1 -k vn2013-12-17 --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
 ```
