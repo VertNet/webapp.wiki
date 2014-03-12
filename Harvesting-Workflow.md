@@ -9,7 +9,7 @@ https://vertnet.cartodb.com/tables/resource/
 
 ***
 
-## EC2 Tools and Authroization (one-time)
+### EC2 Tools and Authorization (one-time)
 If not done previously, download and install EC2 API Tools from 
 http://aws.amazon.com/developertools/351
 http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/SettingUp_CommandLine.html
