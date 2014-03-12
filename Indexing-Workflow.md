@@ -18,6 +18,28 @@ Indexing is in its own code repository at the following URL:
 
 https://github.com/VertNet/dwc-indexer
 
+Make sure the code you are deploying is up to date.
+
+```bash
+git checkout master
+git pull
+git checkout -b feature/newfeature
+```
+
+From root, deploy the application to App Engine:
+```bash
+appcfg.py update .
+```
+This will deploy to the default version as defined in app.yaml (indexer in the following example):
+
+```bash
+application: vertnet-portal
+version: indexer
+runtime: python27
+threadsafe: false
+api_version: 1
+```
+
 ## Index all resources in a harvest
 To index everything in a given harvest directory, run:
 
