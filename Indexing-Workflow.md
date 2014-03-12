@@ -26,6 +26,8 @@ git pull
 git checkout -b feature/newfeature
 ```
 
+Remove the storage folder and all its contents. This is for local deployment and testing only and should not be deployed to App Engine.
+
 From root, deploy the application to App Engine:
 ```bash
 appcfg.py update .
@@ -38,6 +40,29 @@ version: indexer
 runtime: python27
 threadsafe: false
 api_version: 1
+```
+
+The console should give a log of the deployment, something like this:
+```bash
+dev:dwc-indexer tuco$ appcfg.py update .
+05:08 PM Application: vertnet-portal; version: indexer
+05:08 PM Host: appengine.google.com
+05:08 PM 
+Starting update of app: vertnet-portal, version: indexer
+05:08 PM Getting current resource limits.
+Email: gtuco.btuco
+Password for gtuco.btuco: 
+05:08 PM Scanning files on local disk.
+05:08 PM Cloning 383 application files.
+05:08 PM Compilation starting.
+05:09 PM Compilation completed.
+05:09 PM Starting deployment.
+05:09 PM Checking if deployment succeeded.
+05:09 PM Deployment successful.
+05:09 PM Checking if updated app version is serving.
+05:09 PM Completed update of app: vertnet-portal, version: indexer
+05:09 PM Uploading index definitions.
+05:09 PM Uploading task queue entries.
 ```
 
 ## Index all resources in a harvest
