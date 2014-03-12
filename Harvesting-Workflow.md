@@ -1,7 +1,9 @@
 Harvesting begins with the content of the resource_staging table in CartoDB. This table is updated manually as new resources become harvestable. The table is used by gulo to harvest metadata from the urls of IPTs (ipt=true) and construct the resource table in CartoDB, from which the harvest is done and from which the portal stats derive.
 
 CartoDB user: vertnet
+
 https://vertnet.cartodb.com/tables/resource_staging/
+
 https://vertnet.cartodb.com/tables/resource/
 
 
