@@ -1,6 +1,24 @@
-### 2014-03-12 
-AWS starting charges: $0.16
+### 2014-03-12 15:32:00
+AWS starting charges: $0.16 
+Created new instance in Zone us-east-1c.
+Created extra 100GB Standard Volume and attached it.
+Before: df .
+Filesystem     1K-blocks   Used Available Use% Mounted on
+/dev/xvdf      103212320 192248  97777192   1% /mnt/beast
 
+Sync'd 133 resources from resource_staging. sdnhm_herps had a syntax error with an unclosed \div. Add sdnhm_herps to resource table manually.
+
+"Harvesting 134 resources"
+
+SNOMNH Tissues has the same multi-file problem as the Danish resources. Set IPT to false in resource_staging.
+
+Put remaining resource URL's in /home/ubuntu/resource_list.txt, then ran:
+
+gulo.harvest=> (harvest-all "/mnt/beast" :path-file "/home/ubuntu/resource_list.txt")
+"Harvesting 23 resources"
+"Downloading records from http://ipt.vertnet.org:8080/iptstrays/resource.do?r=nmnh_mammals"
+"581549 records found"
+...
 
 ### 2014-02-06 
 126 resources, 10M? records, shard_count=32 processing_rate=100, 2d 5h?
