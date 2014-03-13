@@ -10,7 +10,9 @@ Sync'd 133 resources from resource_staging. sdnhm_herps had a syntax error with 
 
 "Harvesting 134 resources"
 
-SNOMNH Tissues has the same multi-file problem as the Danish resources. Set IPT to false in resource_staging.
+SNOMNH Tissues and Mammals have the same multi-file problem as the Danish resources. Set IPT to false in resource_staging.
+
+NMNH Mammals and Herps stall during Gulo harvest, not sure why yet.
 
 Put remaining resource URL's in /home/ubuntu/resource_list.txt, then ran:
 
@@ -20,6 +22,10 @@ gulo.harvest=> (harvest-all "/mnt/beast" :path-file "/home/ubuntu/resource_list.
 "581549 records found"
 ...
 
+Without the 2 DanBIF resources, 2 SNOMNH resource, and 2 NMNH resources, the 100GB extra volume on EC2 is at 37% capacity when harvesting is done.
+
+
+
 ### 2014-02-06 
 126 resources, 10M? records, shard_count=32 processing_rate=100, 2d 5h?
 http://tuco.vertnet-portal.appspot.com/mr/indexall?shard_count=32&path=vertnet-harvesting/data/2014-02-06*
@@ -27,8 +33,8 @@ SUCCESSFUL (omits http://danbif.au.dk/ipt/resource.do?r=aves_tanza and http://da
 Index Log:
 http://tuco.vertnet-portal.appspot.com/mapreduce/detail?mapreduce_id=157881771083698067408
 
-### 2014-01-19 123 
-resources, 9265308 records, shard_count=8 processing_rate=100, 2d 5h
+### 2014-01-19
+123 resources, 9265308 records, shard_count=8 processing_rate=100, 2d 5h
 SUCCESSFUL (omits http://danbif.au.dk/ipt/resource.do?r=aves_tanza)
 Index Log:
 http://index.vertnet-portal.appspot.com/mapreduce/detail?mapreduce_id=157897405661548EC449C
