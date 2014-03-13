@@ -148,7 +148,9 @@ dev_appserver.py --storage_path=./storage .
 
 To process the snippets of 10 records or less of harvested data files in the dwc directory into the local data store, open browser to:
 
+```bash
 http://localhost:8080/bootstrap-gcs
+```
 
 The processed data populate the storage directory and the finished bootstrap process will open the browser to the local blobstore where they are saved at
 
@@ -156,11 +158,23 @@ http://localhost:8000/blobstore
 
 To index the bootstrapped data, use the index_name 'dwc' and namespace 'dwcns' to match the default settings that allow the index to be used in the local portal. Index by opening the browser to:
 
+```bash
 http://localhost:8080/index-gcs-path?index_name=dwc&namespace=dwcns&gcs_path=vn-harvest/*
+```
+
+A specific subset of resources can be indexed by specifying the appropriate path, such as
+
+```bash
+http://localhost:8080/index-gcs-path?index_name=dwc&namespace=dwcns&gcs_path=vn-harvest/kstc*
+```
+
+to index all of the resources beginning with kstc at the harvesting storage location:
 
 Check the status of the indexing job from 
 
+```bash
 http://localhost:8080/mapreduce/status 
+```
 
 and you can also monitor it in the dev_appserver terminal window. When the MR job finishes successfully, the dev_appserver terminal window will display an INFO message similar to this:
 
@@ -168,7 +182,9 @@ INFO     2014-02-12 14:31:43,094 module.py:617] default: "POST /mapreduce/finali
 
 look at the data in the search interface for the index namespace. For example,
 
+```bash
 http://localhost:8000/search?namespace=dwcns
+```
 
 Stop the dwc-indexer app using CTRL-C in the dev_appserver terminal window.
 
