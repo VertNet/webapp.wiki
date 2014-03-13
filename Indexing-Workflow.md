@@ -114,13 +114,13 @@ Specific index search page:
 https://appengine.google.com/search/documents?app_id=s~vertnet-portal&version_id=indexer&indexname=dwc&namespace=index-2014-02-06
 
 ## Deleting a resource from an index
-Deleting a resource does not delete an index, even if it is the last resource in the index, it just deletes all documents for the resource in the index. To delete, we pass an “id” parameter, which is the prefix to all the resource document ids in the index. This id is constructed from the orgname and title columns of the resource table in CartoDB as (orgname slug/title slug). For example, for the orgname "Schmidt Museum of Natural History, Emporia State University" and title "Schmidt Museum of Natural History_Mammals" in the resource table, the id would be:
+Deleting a resource does not delete an index, even if it is the last resource in the index, it just deletes all documents for the resource in the index. To delete, we pass a “resource” parameter, which is the prefix to all the resource document ids in the index. This id is constructed from the orgname and title columns of the resource table in CartoDB as (orgname slug/title slug). For example, for the orgname "Schmidt Museum of Natural History, Emporia State University" and title "Schmidt Museum of Natural History_Mammals" in the resource table, the resource would be:
 
 schmidt-museum-of-natural-history-emporia-state-university/schmidt-museum-of-natural-history-mammals
 
 The URL to delete the resource from the index runs a task queue:
 
-http://indexer.vertnet-portal.appspot.com/index-delete-resource?id=schmidt-museum-of-natural-history-emporia-state-university/schmidt-museum-of-natural-history-mammals&index_name=dwc&namespace=[example:index-2014-02-06]
+http://indexer.vertnet-portal.appspot.com/index-delete-resource?resource=schmidt-museum-of-natural-history-emporia-state-university/schmidt-museum-of-natural-history-mammals&index_name=dwc&namespace=[example:index-2014-02-06]
 
 ## Using an index
 To set an application to use a particular index, edit appengine_config.py (https://github.com/VertNet/webapp/blob/master/appengine_config.py#L40) with the desired index name:
@@ -168,7 +168,7 @@ A specific subset of resources can be indexed by specifying the appropriate path
 http://localhost:8080/index-gcs-path?index_name=dwc&namespace=dwcns&gcs_path=vn-harvest/kstc*
 ```
 
-to index all of the resources beginning with kstc at the harvesting storage location:
+to index all of the resources beginning with kstc at the harvesting storage location.
 
 Check the status of the indexing job from 
 
@@ -184,6 +184,12 @@ look at the data in the search interface for the index namespace. For example,
 
 ```bash
 http://localhost:8000/search?namespace=dwcns
+```
+
+You can delete a resource by invoking index-delete-resource with resource value equal to the resource_id slug as explained under deleting a resource, above. One can use the optional dryrun parameter, which logs the deletes that would occur, but does not delete them.
+
+```bash
+http://localhost:8080/index-delete-resource?resource=charles-r-conner-museum/crcm-vertebrate-collection&index_name=dwc&namespace=dwcns&dryrun=1
 ```
 
 Stop the dwc-indexer app using CTRL-C in the dev_appserver terminal window.
