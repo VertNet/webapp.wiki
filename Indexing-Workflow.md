@@ -183,7 +183,7 @@ INFO     2014-02-12 14:31:43,094 module.py:617] default: "POST /mapreduce/finali
 look at the data in the search interface for the index namespace. For example,
 
 ```bash
-http://localhost:8000/search?namespace=dwcns
+http://localhost:8000/search/index?namespace=dwcns&index=dwc
 ```
 
 You can delete a resource by invoking index-delete-resource with resource value equal to the resource_id slug as explained under deleting a resource, above. One can use the optional dryrun parameter, which logs the deletes that would occur, but does not delete them.
