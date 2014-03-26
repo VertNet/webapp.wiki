@@ -1,4 +1,4 @@
-VertNet Portal Documentation
+# VertNet Portal Documentation
 
 ### Gulo
 Harvest Workflow: https://github.com/VertNet/gulo/wiki/Harvest-Workflow
