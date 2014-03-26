@@ -11,4 +11,4 @@ Index List: https://github.com/VertNet/dwc-indexer/wiki/Index-List
 Index History: https://github.com/VertNet/dwc-indexer/wiki/Index-History
 
 ### Portal
-Portal Deployment: https://github.com/VertNet/webapp/wiki/Portal-Deployment-Workflow
+Portal Deployment: https://github.com/VertNet/webapp/wiki/Portal-Deployment
