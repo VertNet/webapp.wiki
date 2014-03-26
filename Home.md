@@ -1,4 +1,6 @@
 ### VertNet Portal
+API: https://github.com/VertNet/webapp/wiki/VertNet-API
+
 Portal Deployment: https://github.com/VertNet/webapp/wiki/Portal-Deployment
 
 ### Harvesting 
