@@ -1,5 +1,3 @@
-# VertNet Portal Documentation
-
 ### Harvesting
 Harvest Workflow: https://github.com/VertNet/gulo/wiki/Harvest-Workflow
 
@@ -12,4 +10,5 @@ Index List: https://github.com/VertNet/dwc-indexer/wiki/Index-List
 
 Index History: https://github.com/VertNet/dwc-indexer/wiki/Index-History
 
-### VertNet Portal Deployment
+### Portal
+Portal Deployment: https://github.com/VertNet/webapp/wiki/Portal-Deployment-Workflow
