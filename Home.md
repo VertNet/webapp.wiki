@@ -1,9 +1,10 @@
 # VertNet Portal Documentation
 
-### Gulo
+### Harvesting
 Harvest Workflow: https://github.com/VertNet/gulo/wiki/Harvest-Workflow
+Harvest History: https://github.com/VertNet/gulo/wiki/Harvest-History
 
-### Indexer
+### Indexing
 Index Workflow: https://github.com/VertNet/dwc-indexer/wiki/Index-Workflow
 
 ### VertNet Portal Deployment
