@@ -10,8 +10,6 @@ e - the email address to contact when the results are ready for download
 
 Here's an example download request:
 
-```
-http://api.vertnet-portal.appspot.com/api/download?q={"q":"mappable:1 institutioncode:mvz","n":"myresults","e":"you@gmail.com"}
-```
+`http://api.vertnet-portal.appspot.com/api/download?q={"q":"mappable:1 institutioncode:mvz","n":"myresults","e":"you@gmail.com"}`.
 
 Note that the format of the query string for download requests is _exactly the same_ as for calls to the API search function.  Query strings for these two functions are therefore completely interchangeable.  The [documentation for the search function](/VertNet/webapp/wiki/The-API-search-function) includes a detailed discussion of how to construct query strings.
