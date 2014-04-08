@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 The VertNet search API provides a simple way to access VertNet data programmatically.  With appropriate API requests, you can easily automate searching for and retrieving custom data sets from VertNet.
 
