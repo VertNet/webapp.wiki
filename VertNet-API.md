@@ -84,6 +84,15 @@ This option allows you to search within a specified number of meters around a gi
 
 The "distance" operator returns the distance in meters between its two arguments, which in the example above are the value of the "location" field and the point 33.529,-105.694.
 
+## Limiting the number of records that are returned
+
+The optional "l" property of the search API request object allows you to specify the maximum number of records the request should return.  The default value of "l" is 400.  This default was chosen to optimize search API performance under a wide range of search scenarios, so it should work well most of the time.  If you would like to use a custom value for "l", you can set it to any integer value from 1 to 1,000, inclusive.
+
+For example, to retrieve only the first 20 records for [Swainson's hawk](http://en.wikipedia.org/wiki/Swainson%27s_Hawk), _Buteo swainsoni_, you could use this search API call:
+
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"buteo swainsoni","l":20}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22buteo%20swainsoni%22,%22l%22:20}).
+
+
 # Download API
 
 The VertNet Download API supports downloading records as a tab delimited text file by supplying a query string, filename, and an email address. Download jobs are queued up FIFO style and an email is sent when the results are ready for download via URL from Google Cloud Storage.
