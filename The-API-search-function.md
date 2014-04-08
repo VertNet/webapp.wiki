@@ -2,7 +2,7 @@
 
 The search function of the VertNet API provides a simple way to access VertNet data programmatically.  With appropriate API requests, you can easily automate searching for and retrieving custom data sets from VertNet.
 
-The base URL for API search requests is `http://api.vertnet-portal.appspot.com/api/search?q=query_object`, where `query_object` is a JSON request object specifying the search parameters.  Request objects can include the following properties:
+The base URL for API search requests is `http://api.vertnet-portal.appspot.com/api/search?q=query_object`, where `query_object` is a JSON object specifying the request parameters.  Request objects can include the following properties:
 
 ```
 q: query string
