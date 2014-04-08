@@ -70,7 +70,7 @@ Now, let's put together many of the ideas we've discussed so far by using them t
 
 [http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:Mustela specificepithet:nigripes stateprovince:(colorado OR kansas) year>=1900"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22genus:Mustela%20specificepithet:nigripes%20stateprovince:%28colorado%20OR%20kansas%29%20year%3E=1900%22})
 
-Note the use of the parentheses to group together the two possible values for the "stateprovince" field.
+Note the use of parentheses to group together the two possible values for the "stateprovince" field.
 
 We've also indexed some non-Darwin Core terms to allow you to find records with media, with tissues, or that are mappable.  These fields are called "media", "tissue", and "mappable", respectively.  These fields can be thought of as Boolean properties, with a value of 1 for true and 0 for false.  Thus, to find records for the black-footed ferret that are mappable, you could use this query:
 
@@ -86,12 +86,27 @@ The "distance" operator returns the distance in meters between its two arguments
 
 ## Limiting the number of records that are returned
 
-The optional "l" property of the search API request object allows you to specify the maximum number of records the request should return.  The default value of "l" is 400.  This default was chosen to optimize search API performance under a wide range of search scenarios, so it should work well most of the time.  If you would like to use a custom value for "l", you can set it to any integer value from 1 to 1,000, inclusive.
+The optional "l" property of the search API request object allows you to specify the maximum number of records the request should return.  The default value of "l" is 400.  This default was chosen to optimize search API performance under a variety of search scenarios, so it should work well most of the time.  If you would like to use a custom value for "l", you can set it to any integer value from 1 to 1,000, inclusive.
 
 For example, to retrieve only the first 20 records for [Swainson's hawk](http://en.wikipedia.org/wiki/Swainson%27s_Hawk), _Buteo swainsoni_, you could use this search API call:
 
 [http://api.vertnet-portal.appspot.com/api/search?q={"q":"buteo swainsoni","l":20}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22buteo%20swainsoni%22,%22l%22:20}).
 
+## Retrieving large result sets
+
+Most of the search API requests that we've looked at so far have returned relatively small result sets, such that we could retrieve all matching records in a single response object.  As long as the total number of matching records is 1,000 or less, you can retrieve the entire result set with a single API request by using an appropriate value of the "l" request parameter.
+
+The API request from the previous section, however, which searched for records of Swainson's hawk, matches more than 1,000 records.  In this situation, we need to use multiple calls to the search API to page through and retrieve all of the matching records.  To see how this works, first try running the query for records of Swainson's hawk again:
+
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"buteo swainsoni","l":20}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22buteo%20swainsoni%22,%22l%22:20}).
+
+If all goes well, you should see the first 20 records, as expected, but the value of the "count" property indicates that there are many more matching records waiting for retrieval (at the time of this writing, 1,863, to be exact).  To retrieve the next 20 records, we need to use a cursor.  Notice that the object returned by the query has a property called "cursor", with a _very_ long string as its value.  All we need to do is call the search API again, using the _exact same query string_ as before, but we also need to include the "c" property in the request JSON object and give it the value of the "cursor" string returned by the first API request.  So our API request will look something like this:
+
+`http://api.vertnet-portal.appspot.com/api/search?q={"q":"buteo swainsoni","l":20,"c":"cursor_string"}`,
+
+where "cursor_string" is the value of the "cursor" property of the original API response object.  Because the value of the cursor string changes from request to request, you will have to construct this query yourself if you'd like to give it a try.  Provided the cursor string is specified correctly, the API request will return a response with the next 20 records in the result set.  This process is then repeated until all records are retrieved.  How do you know when all matching records have been returned?  If there are no more records waiting for retrieval, the value of the "cursor" property in the response object will be `null`.
+
+To close this section, we should say a few words about the "count" property of search API response objects.  The value of "count" is intended to be very accurate for small to medium-sized result sets, but for large result sets, it should be interpreted as an estimate only.  Specifically, our testing indicates that for result sets of 10,000 records or less, "count" is always correct.  As the size of result sets exceed 10,000 records, "count" becomes increasingly less accurate.  For _very_ large result sets, it should be considered as nothing more than a rough guess.
 
 # Download API
 
