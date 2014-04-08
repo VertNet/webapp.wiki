@@ -20,24 +20,37 @@ count: the total number of records that match the query
 cursor: cursor string to use if there are more records to page over
 ```
 
-The VertNet Search API supports querying records in the Darwin Core index. The query itself is a [Google query string](https://developers.google.com/appengine/docs/python/search/query_strings) and you can optionally supply a limit and a cursor (for paging over results).
+As a simple example, the following query searches for _Noturus placidus_ (the threatened [Neosho madtom catfish](http://en.wikipedia.org/wiki/Neosho_madtom)):
 
-A query string is just a string that contains at most 2000 Unicode characters. They should be lower case since search is case insensitive and boolean operators AND, OR, and NOT are recognized by writing them in upper case.
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"Noturus placidus"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22Noturus%20placidus%22}).
 
-With query strings we can do global full text search, field keyword search, and spatial search.
+Each possible property of the request object ("q", "l", and "c") is next discussed in detail, beginning with the query string.
 
-## Global full text search
+## Search query strings
 
-This is the easiest search option. It lets us search all records that contain a set of keywords. For example, to search all records in the index that contain "mvz", "bird", and "california" anywhere in the record:
+The search query is specified as the value of the "q" property of the JSON API request object (e.g., "Noturus placidus" in the example above).  A search query is just a string that contains at most 2000 Unicode characters. Searches are case insensitive, but the boolean operators AND, OR, and NOT (discussed below) must be written in upper case.
 
-```
-/api/search?q={"q":"mvz bird california"}
-```
-Checkout the [global search](https://developers.google.com/appengine/docs/python/search/query_strings#Python_Global_search) docs for all the options here, including one-value queries, multi-value queries, boolean operators, stemming, and tokenization.
+Queries can be used for global full text search, field keyword search, and spatial search.  This document gives a good introduction to each of these.  If you would like to learn more, you will want to read the official [documentation for query strings](https://developers.google.com/appengine/docs/python/search/query_strings) from Google.
 
-## Field keyword search
+### Global full text search
 
-This option lets us search on specific Darwin Core terms. We've indexed the following terms as text fields:
+This is the simplest search option.  It provides a basic keyword search that looks for matching text anywhere in a record.  The sample search above for "Noturus placidus" is an example of a global full text search.  As a slightly more complex example, to search for all records that contain "mvz" (the abbreviation for the [Museum of Vertebrate Zoology](http://mvz.berkeley.edu/)), "gymnogyps" (the genus of the rare [California condor](http://en.wikipedia.org/wiki/California_Condor)), and "california" anywhere in the record, you could use this query:
+
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"mvz gymnogyps california"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22mvz%20gymnogyps%20california%22}).
+
+Query strings can use the Boolean operators AND, OR, and NOT (they must be written in upper case).  NOT should always appear _before_ the value it modifies, while AND and OR should be used _between_ values.  If multiple search keywords are provided but no Boolean operators are specified, AND is used by default.  Thus, the previous query is essentially the same as
+
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"mvz AND gymnogyps AND california"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22mvz%20AND%20gymnogyps%20AND%20california%22}),
+
+which means that all three search terms ("mvz", "gymnogyps", and "california") must occur in a record for it to match the search query.  If you try running these two versions of the query, you will see that they produce the same results.
+
+### Field-specific keyword search
+
+You can also limit keyword searches to only match the values of specific Darwin Core terms.  To do so, provide the name of the Darwin Core term immediately before the search text, separated from it by a colon (":").  For example, suppose we want to find records of the [black-footed ferret](http://en.wikipedia.org/wiki/Black-footed_ferret), _Mustela nigripes_, by explicitly searching for its scientific name.  We could use this query:
+
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22genus:mustela%20specificepithet:nigripes%22}).
+
+The following Darwin Core terms are indexed and available for searching:
 
 ```
 Year
@@ -51,28 +64,25 @@ CatalogNumber
 CollectorName
 Class
 ```
+Because "year" is a number field, it can be searched using less than/greater than comparison operators ("<", "<=", ">", ">=") in addition to the colon (which is equivalent to "=").
 
-For example, to find birds in california from 1977:
+Now, let's put together many of the ideas we've discussed so far by using them to build a relatively complex query.  Suppose we want to search for records of the black-footed ferret from _either_ Colorado or Kansas, and we don't want any records from before the 20th century.  This query will give us the data we want:
 
-```
-/api/search?q={"q":"class:aves stateprovince:california year:1977"}
-```
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:Mustela specificepithet:nigripes stateprovince:(colorado OR kansas) year>=1900"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22genus:Mustela%20specificepithet:nigripes%20stateprovince:%28colorado%20OR%20kansas%29%20year%3E=1900%22})
 
-We've also indexed non Darwin Core terms to allow you to find records with media, with tissues, and that are mappable. To find all mappable records for the MVZ:
+Note the use of the parentheses to group together the two possible values for the "stateprovince" field.
 
-```
-/api/search?q={"q":"mappable:1 institutioncode:mvz"}
-```
+We've also indexed some non-Darwin Core terms to allow you to find records with media, with tissues, or that are mappable.  These fields are called "media", "tissue", and "mappable", respectively.  These fields can be thought of as Boolean properties, with a value of 1 for true and 0 for false.  Thus, to find records for the black-footed ferret that are mappable, you could use this query:
 
-Checkout the [text field keyword search docs](https://developers.google.com/appengine/docs/python/search/query_strings#Python_Queries_on_text_and_HTML_fields) for all the options when searching on text-based field keywords. 
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes mappable:1"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22genus:Mustela%20specificepithet:nigripes%20mappable:1%22}).
 
-## Spatial search
+### Spatial search
 
-This option allows you to search within a specified number of meters around a given spatial coordinate. Check out the [docs](https://developers.google.com/appengine/docs/python/search/query_strings#Python_Queries_on_geopoint_fields) for more details, but here's an example of searching for all birds within 1000 meters of a given point:
+This option allows you to search within a specified number of meters around a given spatial coordinate by using the "distance" operator.  Here is an example query that searches for all records within 2 kilometers of the point 33.529, -105.694:
 
-```
-/api/search?q={"q":"distance(location,geopoint(37.2,-122))<1000 class:aves"}
-```
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"distance(location,geopoint(33.529,-105.694))<2000"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22distance%28location,geopoint%2833.529,-105.694%29%29%3C2000%22}).
+
+The "distance" operator returns the distance in meters between its two arguments, which in the example above are the value of the "location" field and the point 33.529,-105.694.
 
 # Download API
 
