@@ -1,22 +1,24 @@
 # Overview
 
-All VertNet API access is over HTTP and is accessed from the api.vertnet-portal.appspot.com domain. All data is sent and received as JSON. Request objects accept the following properties:
+The VertNet APIs are accessed using HTTP and are located at the domain api.vertnet-portal.appspot.com. All API requests are sent as JSON objects.  There are currently three APIs available: a search API, which returns results as JSON objects; a download API, which returns results as tab-delimited text files; and a feedback API that is used to report data issues.
+
+# Search API
+
+The base URL for search API requests is `http://api.vertnet-portal.appspot.com/api/search?q=query_object`, where `query_object` is the JSON request object specifying the search parameters.  Request objects can include the following properties:
 
 ```
 q: query string
-l: max number of records to return (limit)
-c: search cursor for paging over multiple results
+l: maximum number of records to return per query (OPTIONAL)
+c: search cursor for paging over multiple results (OPTIONAL)
 ```
 
-Response objects contain the following properties:
+Requests to the search API return a JSON response object that includes the following properties:
 
 ```
 recs: list of Darwin Core record objects
-count: approximate number of records in index
-cursor: string cursor if there are more records to page over
+count: the total number of records that match the query
+cursor: cursor string to use if there are more records to page over
 ```
-
-# Search API
 
 The VertNet Search API supports querying records in the Darwin Core index. The query itself is a [Google query string](https://developers.google.com/appengine/docs/python/search/query_strings) and you can optionally supply a limit and a cursor (for paging over results).
 
