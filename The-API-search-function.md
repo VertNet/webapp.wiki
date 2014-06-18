@@ -52,15 +52,30 @@ The following Darwin Core terms are indexed and available for searching:
 
 ```
 Year
-Genus
+EventDate
 InstitutionCode
+Continent
 Country
 StateProvince
 County
-SpecificEpithet
+Island
+IslandGroup
 CatalogNumber
 CollectorName
 Class
+Order
+Family
+Genus
+SpecificEpithet
+CoordinateUncertaintyInMeters
+HastypeStatus
+Mappable
+Media
+Tissue
+Type
+OccurrenceID
+Rank
+Resource
 ```
 Because "year" is a number field, it can be searched using less than/greater than comparison operators ("<", "<=", ">", ">=") in addition to the colon (which is equivalent to "=").
 
