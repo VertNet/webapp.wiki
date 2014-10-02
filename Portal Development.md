@@ -20,7 +20,7 @@ $ dev_appserver.py --storage_path=data app.yaml
 
 The webapp should now be running locally at [http://localhost:8080](http://localhost:8080) and you get an admin console at [http://localhost:8080/_ah/admin](http://localhost:8080/_ah/admin).
 
-Although the webapp is running localy, it still requires the JSON authentication file named 'admin.txt' to access it. A sample of this file is included and will need to be customized with your information and google key. 
+Although the webapp is running localy, it still requires the JSON authentication file named 'auth.txt' to access it. A sample of this file is included and will need to be customized with your information and google key. 
 
 ``` insert description & sources of values here```
 ## Deploying
