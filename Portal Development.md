@@ -20,6 +20,9 @@ $ dev_appserver.py --storage_path=data app.yaml
 
 The webapp should now be running locally at [http://localhost:8080](http://localhost:8080) and you get an admin console at [http://localhost:8080/_ah/admin](http://localhost:8080/_ah/admin).
 
+Although it is running localy, the webapp still required the JSON file named 'admin.txt' to access it. The contents of this file are:
+
+``` insert description & sources of values here```
 ## Deploying
 
 Application deployment begins with having new web site content or capability that needs to be viewed or tested. Usually this is done by developing a well-scoped feature in a branch of the code, and deploying that feature to a test version of the application on AppEngine. Once a feature is tested, it can be merged with the main branch and deployed to the default production web application (prod) at vertnet-portal.appspot.com, where it is publicly accessible via portal.vertnet.org. A list of the versions for the vertnet-portal application can be accessed via the Versions list on the Google App Engine dashboard at:
