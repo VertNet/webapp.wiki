@@ -1,6 +1,15 @@
 ## Developing
 
-On the server side, VertNet runs on the [Google App Engine](https://developers.google.com/appengine) Python 2.7 runtime. To develop, you will need to [download and install](https://developers.google.com/appengine/downloads) the latest Python SDK and add it to your PATH. On the client side the web application uses [Twitter Bootstrap](https://github.com/twitter/bootstrap) and [RequireJS](http://requirejs.org/) for pure HTML5, JavaScript, and CSS.
+Python (2.7.5)
+App Engine Python (1.9.10)
+nodejs (0.10.31)
+Git
+
+On the server side, VertNet runs on the [Google App Engine](https://developers.google.com/appengine) Python 2.7 runtime. To develop, you will need to [download and install](https://developers.google.com/appengine/downloads) the latest Python SDK and add it to your PATH. Development has been tested with Python 2.7.5 and App Engine 1.9.10. 
+
+On the client side the web application uses [nodejs](http://nodejs.org/). Development has been tested with nodejs 0.10.31.
+
+To manage updates to the Github repository, use [Git](http://git-scm.com/).
 
 ## Getting started
 
@@ -20,7 +29,7 @@ $ dev_appserver.py --storage_path=data app.yaml
 
 The webapp should now be running locally at [http://localhost:8080](http://localhost:8080) and you get an admin console at [http://localhost:8080/_ah/admin](http://localhost:8080/_ah/admin).
 
-Although the webapp is running localy, it still requires the JSON authentication file named 'auth.txt' to access it. A sample of this file is included and will need to be customized with your information and google key.   
+Although the webapp will run locally, it still requires the JSON authentication file named 'auth.txt' to access it. A sample of this file is included in the code base (https://github.com/VertNet/webapp/blob/master/auth.txt.sample) and will needed to be customized with your information and google key.   
 
 
 ## Deploying
