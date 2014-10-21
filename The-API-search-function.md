@@ -4,25 +4,22 @@ The search function of the VertNet API provides a simple way to access VertNet d
 
 The base URL for API search requests is `http://api.vertnet-portal.appspot.com/api/search?q=query_object`, where `query_object` is a JSON object specifying the request parameters.  Request objects can include the following properties:
 
-```
-q: query string
-l: maximum number of records to return per query (OPTIONAL)
-c: search cursor for paging over multiple results (OPTIONAL)
-log: query results get logged in App Engine (DEV ONLY)
-```
+* **q**: query string<br>
+* **l**: maximum number of records to return per query (OPTIONAL)<br>
+* **c**: search cursor for paging over multiple results (OPTIONAL)<br>
+* **log**: query results get logged in App Engine (DEV ONLY)<br>
 
 Search requests to the API return a JSON response object that includes the following properties:
 
-```
-recs: a list of records including Darwin Core fields, data set metadata fields, and VertNet-specific index fields
-cursor: cursor string to use if there are more records to page over
-api_version: the version of the API source code used in the request
-limit: the maximum number of records to return in a response
-request_date: the UTC datetime when the request was submitted
-request_origin: the latitude,longitude of the source of the request
-response_records: the total number of records in the current response
-matching_records: the total number of records that match the query
-```
+* **recs**: a list of records including Darwin Core fields, data set metadata fields, and VertNet-specific index fields<br>
+* **cursor**: cursor string to use if there are more records to page over<br>
+* **api_version**: the version of the API source code used in the request<br>
+* **query_version**: the version of the query source code (search.py) used in the request<br>
+* **limit**: the maximum number of records to return in a response<br>
+* **request_date**: the UTC datetime when the request was submitted<br>
+* **request_origin**: the latitude,longitude of the source of the request<br>
+* **response_records**: the total number of records in the current response<br>
+* **matching_records**: the total number of records that match the query<br>
 
 As a simple example, the following request searches for _Noturus placidus_ (the threatened [Neosho madtom catfish](http://en.wikipedia.org/wiki/Neosho_madtom)):
 
@@ -56,39 +53,36 @@ You can also limit keyword searches to only match the values of specific Darwin 
 
 The following Darwin Core terms are indexed and available for searching:
 
-```
-OccurrenceID
-Year
-EventDate
-InstitutionCode
-Continent
-Country
-StateProvince
-County
-Island
-IslandGroup
-CoordinateUncertaintyInMeters
-CatalogNumber
-CollectorName
-Class
-Order
-Family
-Genus
-SpecificEpithet
-HastypeStatus
-```
+* OccurrenceID
+* Year
+* EventDate
+* InstitutionCode
+* Continent
+* Country
+* StateProvince
+* County
+* Island
+* IslandGroup
+* CoordinateUncertaintyInMeters
+* CatalogNumber
+* CollectorName
+* Class
+* Order
+* Family
+* Genus
+* SpecificEpithet
+* HastypeStatus
+
 Because "year" is a number field, it can be searched using less than/greater than comparison operators ("<", "<=", ">", ">=") in addition to the colon (which is equivalent to "=").
 
 In addition, the following fields used specifically in VertNet are also indexed:
 
-```
-Mappable (1 if the decimal coordinates are valid for mapping, 0 otherwise)
-Media (1 if the record also has media, 0 otherwise)
-Tissue  (1 if the record also is likely to have tissues based on the preparations field, 0 otherwise)
-Type (specimen or observation)
-Rank (see documentation on ranking in VertNet (TBD) )
-Resource (an identifier for the data set from which the record was indexed)
-```
+* Mappable (1 if the decimal coordinates are valid for mapping, 0 otherwise)
+* Media (1 if the record also has media, 0 otherwise)
+* Tissue  (1 if the record also is likely to have tissues based on the preparations field, 0 otherwise)
+* Type (specimen or observation)
+* Rank (see documentation on ranking in VertNet (TBD) )
+* Resource (an identifier for the data set from which the record was indexed)
 
 Now, let's put together many of the ideas we've discussed so far by using them to build a relatively complex query.  Suppose we want to search for records of the black-footed ferret from _either_ Colorado or Kansas, and we don't want any records from before the 20th century.  This query will give us the data we want:
 
