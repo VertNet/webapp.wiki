@@ -2,11 +2,9 @@ The VertNet API download function supports downloading records as a tab-delimite
 
 The base URL for API download requests is `http://api.vertnet-portal.appspot.com/api/download?q=query_object`, where `query_object` is a JSON object specifying the request parameters.  Request objects must include the following required properties:
 
-```
-q - the query string
-n - the name to use for the results file
-e - the email address to contact when the results are ready for download
-```
+* **q**: the query string
+* **n**: the name to use for the results file
+* **e**: the email address to contact when the results are ready for download
 
 Here's an example download request:
 
