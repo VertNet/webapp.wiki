@@ -8,14 +8,20 @@ The base URL for API search requests is `http://api.vertnet-portal.appspot.com/a
 q: query string
 l: maximum number of records to return per query (OPTIONAL)
 c: search cursor for paging over multiple results (OPTIONAL)
+log: query results get logged in App Engine (DEV ONLY)
 ```
 
 Search requests to the API return a JSON response object that includes the following properties:
 
 ```
-recs: list of Darwin Core record objects
-count: the total number of records that match the query
+recs: a list of records including Darwin Core fields, data set metadata fields, and VertNet-specific index fields
 cursor: cursor string to use if there are more records to page over
+api_version - the version of the API source code used in the request
+limit - the maximum number of records to return in a response
+request_date - the UTC datetime when the request was submitted
+request_origin - the latitude,longitude of the source of the request
+response_records - the total number of records in the current response
+matching_records - the total number of records that match the query
 ```
 
 As a simple example, the following request searches for _Noturus placidus_ (the threatened [Neosho madtom catfish](http://en.wikipedia.org/wiki/Neosho_madtom)):
