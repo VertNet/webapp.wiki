@@ -51,6 +51,7 @@ You can also limit keyword searches to only match the values of specific Darwin 
 The following Darwin Core terms are indexed and available for searching:
 
 ```
+OccurrenceID
 Year
 EventDate
 InstitutionCode
@@ -60,6 +61,7 @@ StateProvince
 County
 Island
 IslandGroup
+CoordinateUncertaintyInMeters
 CatalogNumber
 CollectorName
 Class
@@ -67,17 +69,20 @@ Order
 Family
 Genus
 SpecificEpithet
-CoordinateUncertaintyInMeters
 HastypeStatus
-Mappable
-Media
-Tissue
-Type
-OccurrenceID
-Rank
-Resource
 ```
 Because "year" is a number field, it can be searched using less than/greater than comparison operators ("<", "<=", ">", ">=") in addition to the colon (which is equivalent to "=").
+
+In addition, the following fields used specifically in VertNet are also indexed:
+
+```
+Mappable (1 if the decimal coordinates are valid for mapping, 0 otherwise)
+Media (1 if the record also has media, 0 otherwise)
+Tissue  (1 if the record also is likely to have tissues based on the preparations field, 0 otherwise)
+Type (specimen or observation)
+Rank (see documentation on ranking in VertNet (TBD) )
+Resource (an identifier for the data set from which the record was indexed)
+```
 
 Now, let's put together many of the ideas we've discussed so far by using them to build a relatively complex query.  Suppose we want to search for records of the black-footed ferret from _either_ Colorado or Kansas, and we don't want any records from before the 20th century.  This query will give us the data we want:
 
