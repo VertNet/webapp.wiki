@@ -81,7 +81,7 @@ In addition, the following fields used specifically in VertNet are also indexed:
 * Media (1 if the record also has media, 0 otherwise)
 * Tissue  (1 if the record also is likely to have tissues based on the preparations field, 0 otherwise)
 * Type (specimen or observation)
-* Rank (see documentation on ranking in VertNet (TBD) )
+* Rank (code to rank records can be found at https://github.com/VertNet/dwc-indexer/blob/master/utils.py#L197; basically, the most complete records with respect to georeferences, scientific name, and year are rank before all others and appear first in any list)
 * Resource (an identifier for the data set from which the record was indexed)
 
 Now, let's put together many of the ideas we've discussed so far by using them to build a relatively complex query.  Suppose we want to search for records of the black-footed ferret from _either_ Colorado or Kansas, and we don't want any records from before the 20th century.  This query will give us the data we want:
