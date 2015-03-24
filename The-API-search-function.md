@@ -53,11 +53,7 @@ You can also limit keyword searches to match only specific values of Darwin Core
 
 Or, suppose we already know the globally unique identifier for an occurrence record (occurrenceID), we could use this query:
 
-Here is a valid call for a record by occurrenceID:
-
-[http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22occurrenceid:7108667e-1483-4d04-b204-6a44a73a5219%22}] (Here is a valid call for a record by occurrenceID:
-
-http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22occurrenceid:7108667e-1483-4d04-b204-6a44a73a5219%22}).
+[http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22occurrenceid:7108667e-1483-4d04-b204-6a44a73a5219%22}] (http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22occurrenceid:7108667e-1483-4d04-b204-6a44a73a5219%22}).
 
 The following Darwin Core terms are indexed and available for searching:
 
