@@ -47,9 +47,17 @@ which means that all three search terms ("mvz", "gymnogyps", and "california") m
 
 ### Field-specific keyword search
 
-You can also limit keyword searches to only match the values of specific Darwin Core terms.  To do so, provide the name of the Darwin Core term immediately before the search text, separated from it by a colon (":").  For example, suppose we want to find records of the [black-footed ferret](http://en.wikipedia.org/wiki/Black-footed_ferret), _Mustela nigripes_, by explicitly searching for its scientific name.  We could use this query:
+You can also limit keyword searches to match only specific values of Darwin Core terms.  To do so, provide the name of the Darwin Core term immediately before the search text, separated from it by a colon (":").  For example, suppose we want to find records of the [black-footed ferret](http://en.wikipedia.org/wiki/Black-footed_ferret), _Mustela nigripes_, by explicitly searching for its scientific name.  We could use this query:
 
 [http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22genus:mustela%20specificepithet:nigripes%22}).
+
+Or, suppose we already know the globally unique identifier for an occurrence record (occurrenceID), we could use this query:
+
+Here is a valid call for a record by occurrenceID:
+
+[http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22occurrenceid:7108667e-1483-4d04-b204-6a44a73a5219%22}] (Here is a valid call for a record by occurrenceID:
+
+http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22occurrenceid:7108667e-1483-4d04-b204-6a44a73a5219%22}).
 
 The following Darwin Core terms are indexed and available for searching:
 
