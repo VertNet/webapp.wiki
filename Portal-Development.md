@@ -52,7 +52,7 @@ git commit -a -m "Comment on my changes."
 git push origin feature/newfeature
 ```
 
-To test the changes in a particular version of the application (myversion in this example), compile the code by running nodejs in the tools directory, then deploy the application to App Engine by running appcfg.py in the webapp directory. Note: If nodejs is not already installed, download and install it and make sure it is accessible from the system path.
+To test the changes in a particular version of the application (myversion in this example), compile the code by running nodejs in the tools directory, then deploy the application to App Engine by running appcfg.py in the webapp directory. Note: If appcfg.py is not found from the command line, create symbolic links using GoogleAppEngineLauncher. Note: If nodejs is not already installed, download and install it and make sure it is accessible from the system path.
 
 ```bash
 cd tools
