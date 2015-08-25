@@ -7,7 +7,6 @@ The base URL for API search requests is `http://api.vertnet-portal.appspot.com/a
 * **q**: query string<br>
 * **l**: maximum number of records to return per query (OPTIONAL)<br>
 * **c**: search cursor for paging over multiple results (OPTIONAL)<br>
-* **log**: query results get logged in App Engine (DEV ONLY)<br>
 
 Search requests to the API return a JSON response object that includes the following properties:
 
