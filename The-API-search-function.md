@@ -66,80 +66,64 @@ The following Darwin Core terms are indexed and available for searching:
 * institutioncode
 * collectioncode
 * catalognumber
-
 * gbifdatasetid (dwc:datasetID)
 * gbifpublisherid (dwc:institutionID)
 * networks {MaNIS, ORNIS, HerpNET, FishNet, VertNet, Arctos, Paleo}
 * lastindexed (dcterms:modified) 
-
 * license (dcterms:license)
 * iptlicense (eml:intellectualRights)
 * migrator (last processed date)
-
 * dctype (dcterms:type)
 * basisofrecord
 * type {specimen, observation}
-
 * continent
 * country
 * stateprovince
 * county
 * municipality
-
 * island
 * islandgroup
 * waterbody
 * locality
-
 * geodeticdatum
 * georeferencedby
 * georeferenceverificationstatus
 * coordinateuncertaintyinmeters
-
 * year
 * month
 * day
 * eventdate
-
 * kingdom
 * phylum
 * class
 * order
 * family
-
 * genus
 * specificepithet
 * infraspecificepithet
-
 * scientificname
 * vernacularname
 * typestatus
-
 * recordedby
 * recordnumber
 * fieldnumber
-
 * bed
 * formation
 * group
 * member
-
 * sex
 * lifestage
 * preparations
 * reproductivecondition
-
 * media (has dwc:associatedMedia)
 * tissue (has dwc:preparation that suggests tissue is available)
 * fossil (dwc:basisOfRecord is FossilSpecimen or collection is a paleo collection)
 * hastypestatus (dwc:typeStatus is populated)
 * wascaptive (dwc:establishmentMeans or occurrenceRemarks suggests it was captive)
 * haslicense (dcterms:license or eml:intellectualRights has a license designated)
-
 * rank {1-12} (higher signifies a more complete record, these will show first on lists)
 * hashid {1-9999} (a way to distribute records in 10k bins)
 * verbatim_record (the whole records as published)
-
 * location (a Google GeoField of the dwc:decimalLatitude, dwc:decimalLongitude)
 * mappable (has valid dwc:decimalLatitude, dwc:decimalLongitude)
 
