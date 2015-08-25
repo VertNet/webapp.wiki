@@ -22,7 +22,7 @@ Search requests to the API return a JSON response object that includes the follo
 
 As a simple example, the following request searches for _Noturus placidus_ (the threatened [Neosho madtom catfish](http://en.wikipedia.org/wiki/Neosho_madtom)):
 
-[http://api.vertnet-portal.appspot.com/api/search?q={"q":"noturus placidus"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22noturus%20placidus%22}).
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"noturus placidus"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22noturus%20placidus%22})
 
 This document discusses each possible property of the search request object ("q", "l", and "c") in detail, beginning with the query string.
 
@@ -36,11 +36,11 @@ Queries can be used for global full text search, field keyword search, and spati
 
 This is the simplest search option.  It provides a basic keyword search that looks for matching text anywhere in a record.  The sample search above for "noturus placidus" is an example of a global full text search.  As a slightly more complex example, to search for all records that contain "mvz" (the abbreviation for the [Museum of Vertebrate Zoology](http://mvz.berkeley.edu/)), "gymnogyps" (the genus of the rare [California condor](http://en.wikipedia.org/wiki/California_Condor)), and "california" anywhere in the record, you could use this query:
 
-[http://api.vertnet-portal.appspot.com/api/search?q={"q":"mvz gymnogyps california"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22mvz%20gymnogyps%20california%22}).
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"mvz gymnogyps california"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22mvz%20gymnogyps%20california%22})
 
 Query strings can use the Boolean operators AND, OR, and NOT (they must be written in upper case).  NOT should always appear _before_ the value it modifies, while AND and OR should be used _between_ values.  If multiple search keywords are provided but no Boolean operators are specified, AND is used by default.  Thus, the previous query is essentially the same as
 
-[http://api.vertnet-portal.appspot.com/api/search?q={"q":"mvz AND gymnogyps AND california"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22mvz%20AND%20gymnogyps%20AND%20california%22}),
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"mvz AND gymnogyps AND california"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22mvz%20AND%20gymnogyps%20AND%20california%22})
 
 which means that all three search terms ("mvz", "gymnogyps", and "california") must occur in a record for it to match the search query.  If you try running these two versions of the query, you will see that they produce the same results.
 
@@ -48,11 +48,11 @@ which means that all three search terms ("mvz", "gymnogyps", and "california") m
 
 You can also limit keyword searches to match only specific values of Darwin Core terms.  To do so, provide the name of the Darwin Core term immediately before the search text, separated from it by a colon (":").  For example, suppose we want to find records of the [black-footed ferret](http://en.wikipedia.org/wiki/Black-footed_ferret), _Mustela nigripes_, by explicitly searching for its scientific name.  We could use this query:
 
-[http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22genus:mustela%20specificepithet:nigripes%22}).
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22genus:mustela%20specificepithet:nigripes%22})
 
 Or, suppose we already know the globally unique identifier for an occurrence record (occurrenceID), we could use this query:
 
-[http://api.vertnet-portal.appspot.com/api/search?q={"q":"occurrenceid:7108667e-1483-4d04-b204-6a44a73a5219"}] (http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22occurrenceid:7108667e-1483-4d04-b204-6a44a73a5219%22}).
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"occurrenceid:7108667e-1483-4d04-b204-6a44a73a5219"}] (http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22occurrenceid:7108667e-1483-4d04-b204-6a44a73a5219%22})
 
 Or, to search for more than one occurrenceID at a time, string the list together with ' OR ' such as in the following example:
 
@@ -99,13 +99,13 @@ Note the use of parentheses to group together the two possible values for the "s
 
 We've also indexed some non-Darwin Core terms to allow you to find records with media, with tissues, or that are mappable.  These fields are called "media", "tissue", and "mappable", respectively.  These fields can be thought of as Boolean properties, with a value of 1 for true and 0 for false.  Thus, to find records for the black-footed ferret that are mappable, you could use this query:
 
-[http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes mappable:1"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22genus:Mustela%20specificepithet:nigripes%20mappable:1%22}).
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes mappable:1"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22genus:Mustela%20specificepithet:nigripes%20mappable:1%22})
 
 ### Spatial search
 
 This option allows you to search within a specified number of meters around a given spatial coordinate by using the "distance" operator.  Here is an example query that searches for all records within 2 kilometers of the point 33.529, -105.694:
 
-[http://api.vertnet-portal.appspot.com/api/search?q={"q":"distance(location,geopoint(33.529,-105.694))<2000"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22distance%28location,geopoint%2833.529,-105.694%29%29%3C2000%22}).
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"distance(location,geopoint(33.529,-105.694))<2000"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22distance%28location,geopoint%2833.529,-105.694%29%29%3C2000%22})
 
 The "distance" operator returns the distance in meters between its two arguments, which in the example above are the value of the "location" field and the point 33.529,-105.694.
 
@@ -115,7 +115,7 @@ The optional "l" property of the API search request object allows you to specify
 
 For example, to retrieve only the first 20 records for [Swainson's hawk](http://en.wikipedia.org/wiki/Swainson%27s_Hawk), _Buteo swainsoni_, you could use this API call:
 
-[http://api.vertnet-portal.appspot.com/api/search?q={"q":"buteo swainsoni","l":20}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22buteo%20swainsoni%22,%22l%22:20}).
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"buteo swainsoni","l":20}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22buteo%20swainsoni%22,%22l%22:20})
 
 ## Retrieving large result sets
 
@@ -123,7 +123,7 @@ Most of the API search requests that we've looked at so far have returned relati
 
 The API request from the previous section, however, which searched for records of Swainson's hawk, matches more than 1,000 records.  In this situation, we need to use multiple calls to the API to page through and retrieve all of the matching records.  To see how this works, first try running the query for records of Swainson's hawk again:
 
-[http://api.vertnet-portal.appspot.com/api/search?q={"q":"buteo swainsoni","l":20}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22buteo%20swainsoni%22,%22l%22:20}).
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"buteo swainsoni","l":20}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22buteo%20swainsoni%22,%22l%22:20})
 
 If all goes well, you should see the first 20 records, as expected, but the value of the "count" property indicates that there are many more matching records waiting for retrieval (at the time of this writing, 1,863, to be exact).  To retrieve the next 20 records, we need to use a cursor.  Notice that the object returned by the query has a property called "cursor", with a _very_ long string as its value.  All we need to do is call the API search function again, using the _exact same query string_ as before, but we also need to include the "c" property in the request JSON object and give it the value of the "cursor" string returned by the first API request.  So our API request will look something like this:
 
