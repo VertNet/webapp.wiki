@@ -52,13 +52,13 @@ You can also limit keyword searches to match only specific values of Darwin Core
 
 [http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22genus:mustela%20specificepithet:nigripes%22})
 
-Or, suppose we already know the globally unique identifier for an occurrence record (occurrenceID), we could use this query:
+Or, suppose we already know the globally unique identifier for an occurrence record (iptrecordid), we could use this query:
 
-[http://api.vertnet-portal.appspot.com/api/search?q={"q":"occurrenceid:7108667e-1483-4d04-b204-6a44a73a5219"}] (http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22occurrenceid:7108667e-1483-4d04-b204-6a44a73a5219%22})
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"iptrecordid:7108667e-1483-4d04-b204-6a44a73a5219"}] (http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22iptrecordid:7108667e-1483-4d04-b204-6a44a73a5219%22})
 
-Or, to search for more than one occurrenceID at a time, string the list together with ' OR ' such as in the following example:
+Or, to search for more than one iptrecordid at a time, string the list together with ' OR ' such as in the following example:
 
-[http://api.vertnet-portal.appspot.com/api/search?q={"q":"occurrenceid:7108667e-1483-4d04-b204-6a44a73a5219 OR occurrenceid:1efe900e-bde2-45e7-9747-2b2c3e5f36c3"}] (http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22occurrenceid:7108667e-1483-4d04-b204-6a44a73a5219%20OR%20occurrenceid:1efe900e-bde2-45e7-9747-2b2c3e5f36c3%22})
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"iptrecordid:7108667e-1483-4d04-b204-6a44a73a5219 OR iptrecordid:1efe900e-bde2-45e7-9747-2b2c3e5f36c3"}] (http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22iptrecordid:7108667e-1483-4d04-b204-6a44a73a5219%20OR%20iptrecordid:1efe900e-bde2-45e7-9747-2b2c3e5f36c3%22})
 
 The following Darwin Core terms are indexed and available for searching:
 
