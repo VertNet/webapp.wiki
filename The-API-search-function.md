@@ -28,7 +28,7 @@ This document discusses each possible property of the search request object ("q"
 
 ## Search query strings
 
-The search query is specified as the value of the "q" property of the JSON API request object (e.g., "noturus placidus" in the example above).  A search query is just a string that contains at most 2000 Unicode characters. Searches are case insensitive, but the boolean operators AND, OR, and NOT (discussed below) must be written in upper case. Looking for punctuated content is a little tricky. You have to enclose the exact string you are looking for in escaped quotes, for example, the following API search looks for any records that contain the exact string ```urn:occurrence:Arctos:CUMV:Amph:10008:2243441```:
+The search query is specified as the value of the "q" property of the JSON API request object (e.g., "noturus placidus" in the example above).  A search query is just a string that contains at most 2000 Unicode characters. Searches are case insensitive in terms of the content they match, but the boolean operators AND, OR, and NOT (discussed below) must be written in upper case and the term names must be in all lower case (e.g. "basisofrecord"). Looking for punctuated content is a little tricky. You have to enclose the exact string you are looking for in escaped quotes, for example, the following API search looks for any records that contain the exact string ```urn:occurrence:Arctos:CUMV:Amph:10008:2243441```:
 
 http://api.vertnet-portal.appspot.com/api/search?q={"q":"iptrecordid:\"urn:occurrence:Arctos:CUMV:Amph:10008:2243441\""}
 
