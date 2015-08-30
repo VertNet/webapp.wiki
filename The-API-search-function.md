@@ -5,7 +5,7 @@ The search function of the VertNet API provides a simple way to access VertNet d
 The base URL for API search requests is `http://api.vertnet-portal.appspot.com/api/search?q=query_object`, where `query_object` is a JSON object specifying the request parameters.  Request objects can include the following properties:
 
 * **q**: query string<br>
-* **l**: maximum number of records to return per query (OPTIONAL)<br>
+* **l**: maximum number of records to return per query. Performance depends heavily on this value as described in [Stucky 2013](https://github.com/VertNet/webapp/blob/master/docs/api_cnt_performance_analysis.pdf). Optimum and default value is 400. (OPTIONAL)<br>
 * **c**: search cursor for paging over multiple results (OPTIONAL)<br>
 
 Search requests to the API return a JSON response object that includes the following properties:
