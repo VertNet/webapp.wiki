@@ -26,7 +26,7 @@ Index History: https://github.com/VertNet/dwc-indexer/wiki/Index-History
 
 ### Usage Statistics Generation
 
-https://github.com/jotegui/PublisherStats
+https://github.com/VertNet/usagestats
 
 ### BigQuery
 
