@@ -3,21 +3,31 @@
 
 1. [Rationale](#rationale)
 2. [Proposed layout overview](#proposed-layout-overview)
+    1. [Advantages](#advantages)
+    2. [Drawbacks](#drawbacks)
 3. [Shared components](#shared-components)
-    1. [Datastore](#datastore)
+    1. [Data storage](#data-storage)
     2. [`yaml` files](#yaml-files)
-4. [Module `api` *\(default\)*](#module-api-default)
+4. [Module-specific components](#module-specific-components)
+5. [Module `api` *\(default\)*](#module-api-default)
     1. [Method `search`](#method-search)
     2. [Method `download`](#method-download)
     3. [Version `prod` *\(default\)*](#version-prod-default)
     4. [Version `dev`](#version-dev)
-5. [Module `indexer`](#module-indexer)
-6. [Module `portal-web`](#module-portal-web)
+6. [Module `indexer`](#module-indexer)
+7. [Module `portal-web`](#module-portal-web)
     1. [Version `vertnet` *\(default\)*](#version-vertnet-default)
     2. [Version `tuco` / `dev` / `testing`...](#version-tuco--dev--testing)
     3. [Version `amazonia`](#version-amazonia)
     4. [Version `amazonia-dev`](#version-amazonia-dev)
-7. [Module `tools-*`](#module-tools-)
+8. [Module `tools-*`](#module-tools-)
+9. [GitHub repository organization](#github-repository-organization)
+    1. [Core modules: public repos](#core-modules-public-repos)
+    2. [Associated tools: public / private repos](#associated-tools-public--private-repos)
+    3. [Shared and sensitive components: private repo](#shared-and-sensitive-components-private-repo)
+10. [Development cycle tips](#development-cycle-tips)
+    1. [Deploying a new module](#deploying-a-new-module)
+    2. [Updating shared `yaml` files](#updating-shared-yaml-files)
 
 <!-- /MarkdownTOC -->
 
@@ -31,32 +41,54 @@
 
 I propose the following star-schema with a central module that serves data to accessory modules and packages.
 
+* A central `api` module as the core of all data-related operations
+* A set of UI-oriented modules linked to the `api` module to extract, format and serve the data to the users
+* A set of tool-oriented modules linked to the `api` module to operate on the data
 
 
-The advantage of modularizing the project in this way is that each module will be isolated from the other, to a certain extent, both in software and (virtual) hardware. This means more heavy-duty modules (such as the `api` or the `indexer`) can be configured to be run on higher-class instances while more modest ones are suitable for other modules (such as the `emailer`). Also, not all modules need access to the same software modules, or make use of the same libraries and components.
+<a name="advantages"></a>
+### Advantages
 
-There are a bunch of shared components, though, and this is for the good. See below for a list and description of each one.
+The main advantage of modularizing the project in this way (and, in fact, the very reason to do it) is that each module will be isolated from the other, to a certain extent, both in software and (virtual) hardware. This means more heavy-duty modules (such as the `api` or the `indexer`) can be configured to be run on higher-class instances while more modest instance classes are suitable for other lighter modules (such as the `emailer`). Also, not all modules need access to the same software modules, or make use of the same libraries and components.
 
+There are a bunch of shared components, though, and this is for the good. Sharing these components means less code duplicity and more maintainability. See the [Shared components](#shared-components) section for a list and description of each one.
 
+<a name="drawbacks"></a>
+### Drawbacks
+
+Of course, there are a few drawbacks that we should take into account.
+
+* There is a hard limit of **20 modules** per (paid) application.
+* There is a separate hard limit of **60 versions** per (paid) application. That means the sum of all deployed versions from all modules must be equal to or less than 60.
+* We need to strongly encourage (maybe even enforce) a set of **contribution best practices**, to ensure some basic guidelines are followed.
 
 <a name="shared-components"></a>
 ## Shared components
 
-<a name="datastore"></a>
-### Datastore
+<a name="data-storage"></a>
+### Data storage
 
-All versions of all modules share the datastore. That means that potentially every open endpoint could be used to access the underlying data, but it also means that there is no need to duplicate datastores to serve different sub-projects such as *Dimensions of Amazonia* or *DIPnet*.
+All versions of all modules share the datastore and Cloud Storage buckets. That means that potentially every open endpoint could be used to access the underlying data, but it also means that there is no need to duplicate datastores to serve different sub-projects such as *Dimensions of Amazonia* or *DIPnet*.
+
+There is a way of isolating pieces (entity `Kinds`) of the datastore by declaring `Namespaces`. This will restrict access of certain modules to certain sections of the datastore, thus avoiding data access conflicts.
 
 <a name="yaml-files"></a>
 ### `yaml` files
 
-For a specific App Engine application (in our case, `vertnet-portal`), there *must* be only one of the following `.yaml` configuration files:
+For a specific App Engine application, there *must* be only one of the following `.yaml` configuration files:
 
 * `app.yaml`: shared application configuration
 * `queue.yaml`: definition of task queues (such as download, usage stats, ...)
 * `index.yaml`: definition of non-standard indexes for datastore queries (such as descending orders, multi-property filters, ...)
 * `cron.yaml`: definition of cron tasks (such as monthly usage stats)
-* `dispatch.yaml`: definition of URL routing "aliases"
+* `dispatch.yaml`: definition of URL routing "aliases" (not currently used)
+
+
+
+<a name="module-specific-components"></a>
+## Module-specific components
+
+Apart from the code itself, each module must present a `yaml` file with the definition of the module and instance information (such as instance class, scaling type and so). It must be named as the module itself. For example, the `api` module will have an associated `api.yaml` file that indicates the type of memory and CPU the instances will have.
 
 
 
@@ -125,7 +157,7 @@ A different version of the `vertnet` portal for the *Dimensions of Amazonia* pro
 
 There is no impediment in having development sub-versions for each of the project-specific versions.
 
-This same schema (`amazonia` + `amazonia-dev`) can be applied to any other number of projects.
+This same schema (`amazonia` + `amazonia-dev`) can be applied to any other number of projects, as long as we don't reach the limit of versions (see [Drawbacks](#drawbacks) section above).
 
 
 
@@ -152,3 +184,36 @@ But there is potential to build many more, such as:
 There is a limitation here imposed by Google App Engine: **the maximum amount of modules for the whole application is 20**. This layout implies "using" 7 module "slots" (3 for the core modules and one for each currently deployed tool). Currently there are very few modules implemented, but this might become an issue in the future.
 
 As a potential solution, we could merge all tools into a single `tools` module. The drawback is a total lack of isolation: each module has to be deployed as a whole, and shares instance resources among all its components. This hampers parallel development and can cause many code consistency issues if comitters don't have a strong responsibility and foresight.
+
+
+
+<a name="github-repository-organization"></a>
+## GitHub repository organization
+
+An important part of the new schema is how to organize the code and assets and how to distribute them on GitHub repositories. I propose the following repository structure.
+
+<a name="core-modules-public-repos"></a>
+### Core modules: public repos
+
+Each "core" module (*i.e.* `api` and `indexer` for now) will have its own public repository. Apart from the code that implements the functionality, they will have their corresponding `yaml` module file, but no other `yaml` file.
+
+<a name="associated-tools-public--private-repos"></a>
+### Associated tools: public / private repos
+
+Each tool module will have, in principle, its own module (as long as we don't hit the limits shown in the [Drawbacks](#drawbacks) section). The nature of the repository (public/private) will depend on how sensitive the task of the module is, although I would stand up for more public than private repos. As with the core modules, each tool module will have its corresponding `yaml` module file and no other `yaml` file.
+
+<a name="shared-and-sensitive-components-private-repo"></a>
+### Shared and sensitive components: private repo
+
+Since there *must* be only one of each [shared component](#shared-components), I suggest creating a single private repository to hold them. Having a single place for them ensures there is an "authoritative" source for these files, and this helps keeping coherence among all modules. And keeping it private means in order to make modifications, one must be part of the VertNet org.
+
+Having this private repo would also be beneficial for storing some API keys, like GitHub or CartoDB API keys, for the same reason as above -- this ensures an "authoritative" source for these files and in the unlikely case that the keys get compromised and need to be changed, the new keys can be uploaded there and everyone will have instant access.
+
+<a name="development-cycle-tips"></a>
+## Development cycle tips
+
+<a name="deploying-a-new-module"></a>
+### Deploying a new module
+
+<a name="updating-shared-yaml-files"></a>
+### Updating shared `yaml` files
