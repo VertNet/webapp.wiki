@@ -27,7 +27,7 @@ Since the webapp runs on [Google App Engine](https://developers.google.com/appen
 $ dev_appserver.py --storage_path=data app.yaml
 ```
 
-The webapp should now be running locally at [http://localhost:8080](http://localhost:8080) and you get an admin console at [http://localhost:8080/_ah/admin](http://localhost:8080/_ah/admin).
+The webapp should now be running locally at [http://localhost:8080](http://localhost:8080) and you get an admin console at [http://localhost:8000/](http://localhost:8000/).
 
 Although the webapp will run locally, it still requires the JSON authentication file named 'auth.txt' to access it. A sample of this file is included in the code base (https://github.com/VertNet/webapp/blob/master/auth.txt.sample) and will needed to be customized with your information and google key.   
 
