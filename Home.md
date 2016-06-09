@@ -6,7 +6,7 @@ The VertNet API
  * [download](/VertNet/webapp/wiki/The-API-download-function)
  * [feedback](/VertNet/webapp/wiki/The-API-feedback-function)
 
-Portal Deployment: https://github.com/VertNet/webapp/wiki/Portal-Deployment
+Portal Development: https://github.com/VertNet/webapp/wiki/Portal-Development
 
 ### Harvesting 
 Wiki: https://github.com/VertNet/gulo/wiki
