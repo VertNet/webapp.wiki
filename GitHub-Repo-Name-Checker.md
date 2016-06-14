@@ -1,3 +1,9 @@
+# DEPRECATED
+
+Code has been moved to [https://github.com/VertNet/repochecker](https://github.com/VertNet/repochecker)
+
+# GitHub Repo Name Checker
+
 Implemented GitHub repo name checking script in a new VertNet service.
 
 **Deployment instructions:**
