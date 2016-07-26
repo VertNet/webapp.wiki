@@ -14,7 +14,7 @@
     2. [Method `download`](#method-download)
     3. [Version `prod` *\(default\)*](#version-prod-default)
     4. [Version `dev`](#version-dev)
-6. [Module `indexer`](#module-indexer)
+6. [Module `dwc-indexer`](#module-dwc-indexer)
 7. [Module `portal-web`](#module-portal-web)
     1. [Version `vertnet` *\(default\)*](#version-vertnet-default)
     2. [Version `tuco` / `dev` / `testing`...](#version-tuco--dev--testing)
@@ -49,7 +49,7 @@ I propose the following star-schema with a central module that serves data to ac
 <a name="advantages"></a>
 ### Advantages
 
-The main advantage of modularizing the project in this way (and, in fact, the very reason to do it) is that each module will be isolated from the other, to a certain extent, both in software and (virtual) hardware. This means more heavy-duty modules (such as the `api` or the `indexer`) can be configured to be run on higher-class instances while more modest instance classes are suitable for other lighter modules (such as the `emailer`). Also, not all modules need access to the same software modules, or make use of the same libraries and components.
+The main advantage of modularizing the project in this way (and, in fact, the very reason to do it) is that each module will be isolated from the other, to a certain extent, both in software and (virtual) hardware. This means more heavy-duty modules (such as the `api` or the `dwc-indexer`) can be configured to be run on higher-class instances while more modest instance classes are suitable for other lighter modules (such as the `emailer`). Also, not all modules need access to the same software modules, or make use of the same libraries and components.
 
 There are a bunch of shared components, though, and this is for the good. Sharing these components means less code duplicity and more maintainability. See the [Shared components](#shared-components) section for a list and description of each one.
 
@@ -123,14 +123,14 @@ Development version, useful for testing new methods without hampering the produc
 
 
 
-<a name="module-indexer"></a>
-## Module `indexer`
+<a name="module-dwc-indexer"></a>
+## Module `dwc-indexer`
 
 A core part of the data workflow, this module will be in charge of indexing the DarwinCore text files into App Engine's Search API documents.
 
 Even though it might be included in the other `tools-*` module, the preeminent importance of the indexer and the fact that it might need some special configuration makes this tool worthy of having its own module.
 
-
+UPDATE: 2016-07-24 The indexer component has been changed (ba170b49bf28813a5d23c62d7064f8470c0cf0e1) to be a module (dwc-indexer) and tested on more than half of a complete index reload with traits.
 
 <a name="module-portal-web"></a>
 ## Module `portal-web`
