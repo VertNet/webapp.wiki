@@ -62,20 +62,58 @@ Or, to search for more than one iptrecordid at a time, string the list together 
 
 The following Darwin Core terms are indexed and available for searching:
 
-* iptrecordid (dwc:occurrenceID)
+* iptrecordid (=dwc:occurrenceID)
+* networks {MaNIS, ORNIS, HerpNET, FishNet, VertNet, Arctos, Paleo}
+* license (dcterms:license)
+* iptlicense (eml:intellectualRights)
+* dctype (dcterms:type)
+* type {specimen, observation}
+* media (has dwc:associatedMedia)
+* tissue (has dwc:preparation that suggests tissue is available)
+* fossil (dwc:basisOfRecord is FossilSpecimen or collection is a paleo collection)
+* hastypestatus (dwc:typeStatus is populated)
+* wascaptive (dwc:establishmentMeans or occurrenceRemarks suggests it was captive)
+* haslicense (dcterms:license or eml:intellectualRights has a license designated)
+* rank {1-12} (higher signifies a more complete record, these will show first on lists)
+* hashid {1-9999} (a way to distribute records in 10k bins)
+* verbatim_record (the whole records as published)
+* location (a Google GeoField of the dwc:decimalLatitude, dwc:decimalLongitude)
+* mappable (has valid dwc:decimalLatitude, dwc:decimalLongitude)
+
+### RECORD-LEVEL ###
 * institutioncode
 * collectioncode
 * catalognumber
-* gbifdatasetid (dwc:datasetID)
-* gbifpublisherid (dwc:institutionID)
-* networks {MaNIS, ORNIS, HerpNET, FishNet, VertNet, Arctos, Paleo}
-* lastindexed (dcterms:modified) 
-* license (dcterms:license)
-* iptlicense (eml:intellectualRights)
-* migrator (last processed date)
-* dctype (dcterms:type)
+* dctype
+* license
+* haslicense
 * basisofrecord
-* type {specimen, observation}
+* isfossil
+* hasmedia
+ 
+### OCCURRENCE ###
+* iptrecordid
+* recordedby'
+* recordnumber
+* fieldnumber
+* establishmentmeans
+* wascaptive
+* wasinvasive
+* sex
+* lifestage
+* preparations
+* hastissue
+* reproductivecondition
+ 
+### EVENT (for year, month, day, see below) ###
+* eventdate
+* year
+* month
+* day
+* startdayofyear
+* enddayofyear
+ 
+### LOCATION ###
 * continent
 * country
 * stateprovince
@@ -88,11 +126,19 @@ The following Darwin Core terms are indexed and available for searching:
 * geodeticdatum
 * georeferencedby
 * georeferenceverificationstatus
-* coordinateuncertaintyinmeters
-* year
-* month
-* day
-* eventdate
+* mappable
+ 
+### GEOLOGICAL CONTEXT ###
+* bed
+* formation
+* group
+* member
+ 
+### IDENTIFICATION ###
+* typestatus
+* hastypestatus
+ 
+### TAXON ###
 * kingdom
 * phylum
 * class
@@ -103,29 +149,30 @@ The following Darwin Core terms are indexed and available for searching:
 * infraspecificepithet
 * scientificname
 * vernacularname
-* typestatus
-* recordedby
-* recordnumber
-* fieldnumber
-* bed
-* formation
-* group
-* member
-* sex
-* lifestage
-* preparations
-* reproductivecondition
-* media (has dwc:associatedMedia)
-* tissue (has dwc:preparation that suggests tissue is available)
-* fossil (dwc:basisOfRecord is FossilSpecimen or collection is a paleo collection)
-* hastypestatus (dwc:typeStatus is populated)
-* wascaptive (dwc:establishmentMeans or occurrenceRemarks suggests it was captive)
-* haslicense (dcterms:license or eml:intellectualRights has a license designated)
-* rank {1-12} (higher signifies a more complete record, these will show first on lists)
-* hashid {1-9999} (a way to distribute records in 10k bins)
-* verbatim_record (the whole records as published)
-* location (a Google GeoField of the dwc:decimalLatitude, dwc:decimalLongitude)
-* mappable (has valid dwc:decimalLatitude, dwc:decimalLongitude)
+ 
+### TRAIT ###
+* lengthinmm
+* massing
+* hasmass
+* haslength
+* haslifestage
+* hassex
+ 
+### DATA SET ###
+* gbifdatasetid
+* gbifpublisherid
+* lastindexed
+* networks
+* migrator
+* orgcountry
+* orgstateprovince
+ 
+* ### Index ###
+* rank
+* vntype
+* hashid
+* verbatim_record
+
 
 Because "year" is a number field, it can be searched using less than/greater than comparison operators ("<", "<=", ">", ">=") in addition to the colon (which is equivalent to "=").
 
