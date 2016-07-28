@@ -152,14 +152,12 @@ The following Darwin Core terms are indexed and available for searching:
 * orgstateprovince (the first-level administrative unit where the organization is located)
  
 * ### Index ###
-* rank (a higher number means the record is more complete with respect to georeferences, scientific names, and event dates) {1-12} (see rec_rank() in https://github.com/VertNet/post-harvest-processor/blob/master/lib/vn_utils.py)
+* rank (a higher number means the record is more complete with respect to georeferences, scientific names, and event dates) (see rec_rank() in https://github.com/VertNet/post-harvest-processor/blob/master/lib/vn_utils.py) {1-12}
 * vntype {specimen, observation}
 * hashid (a value to distribute records in 10k bins) {0-9998}
 * verbatim_record (the whole record)
 
 Number fields can be searched using less than/greater than comparison operators ("<", "<=", ">", ">=") in addition to the colon (which is equivalent to "=").
-
-* Rank ( are rank before all others and appear first in any list)
 
 Now, let's put together many of the ideas we've discussed so far by using them to build a relatively complex query.  Suppose we want to search for records of the black-footed ferret from _either_ Colorado or Kansas, and we don't want any records from before the 20th century.  This query will give us the data we want:
 
