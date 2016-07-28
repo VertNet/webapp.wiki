@@ -62,47 +62,30 @@ Or, to search for more than one iptrecordid at a time, string the list together 
 
 The following Darwin Core terms are indexed and available for searching:
 
-* iptrecordid (=dwc:occurrenceID)
-* networks {MaNIS, ORNIS, HerpNET, FishNet, VertNet, Arctos, Paleo}
-* license (dcterms:license)
-* iptlicense (eml:intellectualRights)
-* dctype (dcterms:type)
-* type {specimen, observation}
-* media (has dwc:associatedMedia)
-* tissue (has dwc:preparation that suggests tissue is available)
-* fossil (dwc:basisOfRecord is FossilSpecimen or collection is a paleo collection)
-* hastypestatus (dwc:typeStatus is populated)
-* wascaptive (dwc:establishmentMeans or occurrenceRemarks suggests it was captive)
-* haslicense (dcterms:license or eml:intellectualRights has a license designated)
-* rank {1-12} (higher signifies a more complete record, these will show first on lists)
-* hashid {1-9999} (a way to distribute records in 10k bins)
-* verbatim_record (the whole records as published)
-* location (a Google GeoField of the dwc:decimalLatitude, dwc:decimalLongitude)
-* mappable (has valid dwc:decimalLatitude, dwc:decimalLongitude)
-
 ### RECORD-LEVEL ###
 * institutioncode
 * collectioncode
 * catalognumber
-* dctype
-* license
-* haslicense
-* basisofrecord
-* isfossil
-* hasmedia
+* dctype (dcterms:type)
+* license (dcterms:license)
+* iptlicense (eml:intellectualRights)
+* haslicense (dcterms:license or eml:intellectualRights has a license designated) {'0','1'}
+* basisofrecord {PreservedSpecimen, FossilSpecimen, MaterialSample, Occurrence, MachineObservation, HumanObservation}
+* isfossil (dwc:basisOfRecord is FossilSpecimen or collection is a paleo collection) {'0','1'}
+* hasmedia (has dwc:associatedMedia) {'0','1'}
  
 ### OCCURRENCE ###
-* iptrecordid
-* recordedby'
+* iptrecordid (same as dwc:occurrenceID)
+* recordedby
 * recordnumber
 * fieldnumber
 * establishmentmeans
-* wascaptive
-* wasinvasive
-* sex
-* lifestage
+* wascaptive (dwc:establishmentMeans or occurrenceRemarks suggests it was captive) {'0','1'}
+* wasinvasive (was the organism recorded to be invasive where and when it occurred) {'0','1'}
+* sex (standardized sex from original sex field or extracted from elsewhere in the record)
+* lifestage (lifeStage from original sex field or extracted from elsewhere in the record)
 * preparations
-* hastissue
+* hastissue (has dwc:preparation that suggests tissue is available) {'0','1'}
 * reproductivecondition
  
 ### EVENT (for year, month, day, see below) ###
@@ -126,7 +109,8 @@ The following Darwin Core terms are indexed and available for searching:
 * geodeticdatum
 * georeferencedby
 * georeferenceverificationstatus
-* mappable
+* location (a Google GeoField of the dwc:decimalLatitude, dwc:decimalLongitude)
+* mappable (has valid dwc:decimalLatitude, dwc:decimalLongitude) {'0','1'}
  
 ### GEOLOGICAL CONTEXT ###
 * bed
@@ -136,7 +120,7 @@ The following Darwin Core terms are indexed and available for searching:
  
 ### IDENTIFICATION ###
 * typestatus
-* hastypestatus
+* hastypestatus (dwc:typeStatus is populated) {'0','1'}
  
 ### TAXON ###
 * kingdom
@@ -151,39 +135,31 @@ The following Darwin Core terms are indexed and available for searching:
 * vernacularname
  
 ### TRAIT ###
-* lengthinmm
-* massing
-* hasmass
-* haslength
-* haslifestage
-* hassex
+* lengthinmm (length measurement extracted from the record) {number}
+* massing (mass measurement extracted from the record) {number}
+* hasmass (was a value for mass was extracted?) {'0','1'}
+* haslength (was a value for length was extracted?) {'0','1'}
+* haslifestage (does the record have life stage) {'0','1'}
+* hassex (does the record have sex) {'0','1'}
  
 ### DATA SET ###
-* gbifdatasetid
-* gbifpublisherid
-* lastindexed
-* networks
-* migrator
-* orgcountry
-* orgstateprovince
+* gbifdatasetid (GBIF identifier for the data set)
+* gbifpublisherid (GBIF identifier for the data publishing organization)
+* lastindexed (date the record was most recently indexed into VertNet) {'YYYY-MM-DD'}
+* networks {MaNIS, ORNIS, HerpNET, FishNet, VertNet, Arctos, Paleo}
+* migrator (the version of the migrator used to process the data set) {'YYYY'-'MM'-'DD'}
+* orgcountry (the country where the organization is located)
+* orgstateprovince (the first-level administrative unit where the organization is located)
  
 * ### Index ###
-* rank
-* vntype
-* hashid
-* verbatim_record
+* rank (a higher number means the record is more complete with respect to georeferences, scientific names, and event dates) {1-12} (see rec_rank() in https://github.com/VertNet/post-harvest-processor/blob/master/lib/vn_utils.py)
+* vntype {specimen, observation}
+* hashid (a value to distribute records in 10k bins) {0-9998}
+* verbatim_record (the whole record)
 
+Number fields can be searched using less than/greater than comparison operators ("<", "<=", ">", ">=") in addition to the colon (which is equivalent to "=").
 
-Because "year" is a number field, it can be searched using less than/greater than comparison operators ("<", "<=", ">", ">=") in addition to the colon (which is equivalent to "=").
-
-In addition, the following fields used specifically in VertNet are also indexed:
-
-* Mappable (1 if the decimal coordinates are valid for mapping, 0 otherwise)
-* Media (1 if the record also has media, 0 otherwise)
-* Tissue  (1 if the record also is likely to have tissues based on the preparations field, 0 otherwise)
-* Type (specimen or observation)
-* Rank (code to rank records can be found at https://github.com/VertNet/dwc-indexer/blob/master/utils.py#L197; basically, the most complete records with respect to georeferences, scientific name, and year are rank before all others and appear first in any list)
-* Resource (an identifier for the data set from which the record was indexed)
+* Rank ( are rank before all others and appear first in any list)
 
 Now, let's put together many of the ideas we've discussed so far by using them to build a relatively complex query.  Suppose we want to search for records of the black-footed ferret from _either_ Colorado or Kansas, and we don't want any records from before the 20th century.  This query will give us the data we want:
 
