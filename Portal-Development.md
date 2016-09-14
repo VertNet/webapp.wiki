@@ -54,13 +54,20 @@ git push origin feature/newfeature
 
 To test the changes in a particular version of the application (myversion in this example), compile the code by running nodejs in the tools directory, then deploy the application to App Engine by running appcfg.py in the webapp directory. Note: If appcfg.py is not found from the command line, create symbolic links using GoogleAppEngineLauncher. Note: If nodejs is not already installed, download and install it and make sure it is accessible from the system path.
 
-NOTE: The appcfg.py method of deployment is out of date. Use gcloud instead. A file portal-web.yaml has been added to the repository for this purpose. Edit this file to set the service location (default or portal-web). For detailed deployment instructions using this new method, refer to https://github.com/VertNet/portal-web/wiki/Portal-development#deployment
-
 ```bash
 cd tools
 node r.js -o build.js
 cd ..
+```
+
+NOTE: The appcfg.py method of deployment is out of date. Use gcloud instead. A file portal-web.yaml has been added to the repository for this purpose. Edit this file to set the service location (default or portal-web). For detailed deployment instructions using this new method, refer to https://github.com/VertNet/portal-web/wiki/Portal-development#deployment
+
+```
 appcfg.py update -V myversion . 
+```
+
+```
+gcloud app deploy portal-web.yaml --version pagodarose --no-promote
 ```
 
 You will be asked to enter a gmail address and password that has administrative rights to the application. To see if you have these rights, open the project dashboard at the following URL:
