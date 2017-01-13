@@ -151,7 +151,7 @@ The following Darwin Core terms are indexed and available for searching:
 * orgcountry (the country where the organization is located)
 * orgstateprovince (the first-level administrative unit where the organization is located)
  
-### Index ###
+### INDEX ###
 * rank (a higher number means the record is more complete with respect to georeferences, scientific names, and event dates) (see rec_rank() in https://github.com/VertNet/post-harvest-processor/blob/master/lib/vn_utils.py) {1-12}
 * vntype {specimen, observation}
 * hashid (a value to distribute records in 10k bins) {0-9998}
