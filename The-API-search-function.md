@@ -135,13 +135,15 @@ The following Darwin Core terms are indexed and available for searching:
 * vernacularname
  
 ### TRAIT ###
+* haslength (was a value for length extracted?) {'0','1'}
+* hasmass (was a value for mass extracted?) {'0','1'}
+* hassex (does the record have sex?) {'0','1'}
+* haslifestage (does the record have life stage?) {'0','1'}
+* lengthtype (type of length measurement extracted from the record, can refer to a number or to a range) {'total length', 'standard length', 'snout-vent length','head-body length', 'fork length', 'total length range', 'standard length range', 'snout-vent length range','head-body length range', 'fork length range'}
 * lengthinmm (length measurement extracted from the record) {number}
 * massing (mass measurement extracted from the record) {number}
-* hasmass (was a value for mass was extracted?) {'0','1'}
-* haslength (was a value for length was extracted?) {'0','1'}
-* haslifestage (does the record have life stage) {'0','1'}
-* hassex (does the record have sex) {'0','1'}
- 
+(For detailed information about trait extraction and aggregation and querying via the VertNet portal, see http://vertnet.org/resources/traitsguide.html).
+
 ### DATA SET ###
 * gbifdatasetid (GBIF identifier for the data set)
 * gbifpublisherid (GBIF identifier for the data publishing organization)
@@ -168,6 +170,14 @@ Note the use of parentheses to group together the two possible values for the "s
 We've also indexed some non-Darwin Core terms to allow you to find records with media, with tissues, or that are mappable.  These fields are called "media", "tissue", and "mappable", respectively.  These fields can be thought of as Boolean properties, with a value of 1 for true and 0 for false.  Thus, to find records for the black-footed ferret that are mappable, you could use this query:
 
 [http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes mappable:1"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22genus:Mustela%20specificepithet:nigripes%20mappable:1%22})
+
+If we wanted to look for trait information, we could combine different kinds of properties: Booleans such as “has mass”, strings such as “length type”, and numerical such as “length in mm”. If we were looking, for example, for records of the black-footed ferret that have mass data and which total length is between 450 and 500 mm, the following query would return the data we are seeking:
+
+http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes hasmass:1 lengthtype:'total length' lengthinmm>=450 lengthinmm<=500"}
+
+Similarly, we could look for those records that also have sex data and a particular mass value, for example: 450g, by using this query:
+
+http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes hassex:1 lengthtype:'total length' lengthinmm>=450 lengthinmm<=500 massing=450"}
 
 ### Spatial search
 
