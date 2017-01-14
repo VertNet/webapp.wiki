@@ -62,18 +62,7 @@ which means that all three search terms ("mvz", "gymnogyps", and "california") m
 <a name="field-specifickeywordsearch"></a>
 ## Field-specific keyword search
 
-You can also limit keyword searches to match only specific values of Darwin Core terms.  To do so, provide the name of the Darwin Core term immediately before the search text, separated from it by a colon (":").  For example, suppose we want to find records of the [black-footed ferret](http://en.wikipedia.org/wiki/Black-footed_ferret), _Mustela nigripes_, by explicitly searching for its scientific name.  We could use this query:
-
-[http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22genus:mustela%20specificepithet:nigripes%22})
-
-Or, suppose we already know the globally unique identifier for an occurrence record (iptrecordid), we could use this query:
-
-[http://api.vertnet-portal.appspot.com/api/search?q={"q":"iptrecordid:7108667e-1483-4d04-b204-6a44a73a5219"}] (http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22iptrecordid:7108667e-1483-4d04-b204-6a44a73a5219%22})
-
-Or, to search for more than one iptrecordid at a time, string the list together with ' OR ' such as in the following example:
-
-[http://api.vertnet-portal.appspot.com/api/search?q={"q":"iptrecordid:7108667e-1483-4d04-b204-6a44a73a5219 OR iptrecordid:1efe900e-bde2-45e7-9747-2b2c3e5f36c3"}] (http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22iptrecordid:7108667e-1483-4d04-b204-6a44a73a5219%20OR%20iptrecordid:1efe900e-bde2-45e7-9747-2b2c3e5f36c3%22})
-
+You can also limit keyword searches to match only specific values of Darwin Core terms.  To do so, provide the name of the Darwin Core term immediately before the search text, separated from it by a colon (":"). 
 The following Darwin Core terms are indexed and available for searching:
 
 ### Record-Level ###
@@ -172,6 +161,20 @@ The following Darwin Core terms are indexed and available for searching:
 * vntype {specimen, observation}
 * hashid (a value to distribute records in 10k bins) {0-9998}
 * verbatim_record (the whole record)
+
+### Some querying examples
+
+For example, suppose we want to find records of the [black-footed ferret](http://en.wikipedia.org/wiki/Black-footed_ferret), _Mustela nigripes_, by explicitly searching for its scientific name.  We could use this query:
+
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes"}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22genus:mustela%20specificepithet:nigripes%22})
+
+Or, suppose we already know the globally unique identifier for an occurrence record (iptrecordid), we could use this query:
+
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"iptrecordid:7108667e-1483-4d04-b204-6a44a73a5219"}] (http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22iptrecordid:7108667e-1483-4d04-b204-6a44a73a5219%22})
+
+Or, to search for more than one iptrecordid at a time, string the list together with ' OR ' such as in the following example:
+
+[http://api.vertnet-portal.appspot.com/api/search?q={"q":"iptrecordid:7108667e-1483-4d04-b204-6a44a73a5219 OR iptrecordid:1efe900e-bde2-45e7-9747-2b2c3e5f36c3"}] (http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22iptrecordid:7108667e-1483-4d04-b204-6a44a73a5219%20OR%20iptrecordid:1efe900e-bde2-45e7-9747-2b2c3e5f36c3%22})
 
 Number fields can be searched using less than/greater than comparison operators ("<", "<=", ">", ">=") in addition to the colon (which is equivalent to "=").
 
