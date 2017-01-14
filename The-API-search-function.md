@@ -4,6 +4,7 @@
 1. [Search query strings](#searchquerystrings)
     1. [Global full text search](#globalfulltextsearch)
     1. [Field-specific keyword search](#field-specifickeywordsearch)
+        1. [Searchable fields](#searchablefields)
         1. [Some querying examples](#somequeryingexamples)
     1. [Spatial search](#spatialsearch)
 1. [Limiting the number of records returned](#limitingthenumberofrecordsreturned)
@@ -63,7 +64,10 @@ which means that all three search terms ("mvz", "gymnogyps", and "california") m
 <a name="field-specifickeywordsearch"></a>
 ## Field-specific keyword search
 
-You can also limit keyword searches to match only specific values of Darwin Core terms.  To do so, provide the name of the Darwin Core term immediately before the search text, separated from it by a colon (":"). 
+<a name="searchablefields"></a>
+###Searchable fields
+
+You can also limit keyword searches to match only specific values of particular terms.  To do so, provide the name of the term immediately before the search text, separated from it by a colon (":"), see examples below. 
 The following terms (with non-Darwin Core terms in italics) are indexed and available for searching:
 
 ### Record-Level ###
