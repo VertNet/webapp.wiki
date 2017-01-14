@@ -26,7 +26,7 @@ As a simple example, the following request searches for _Noturus placidus_ (the 
 
 This document discusses each possible property of the search request object ("q", "l", and "c") in detail, beginning with the query string.
 
-## Search query strings
+# Search query strings
 
 The search query is specified as the value of the "q" property of the JSON API request object (e.g., "noturus placidus" in the example above).  A search query is just a string that contains at most 2000 Unicode characters. Searches are case insensitive in terms of the content they match, but the boolean operators AND, OR, and NOT (discussed below) must be written in upper case and the term names must be in all lower case (e.g. "basisofrecord"). Looking for punctuated content is a little tricky. You have to enclose the exact string you are looking for in escaped quotes, for example, the following API search looks for any records that contain the exact string ```urn:occurrence:Arctos:CUMV:Amph:10008:2243441```:
 
@@ -34,7 +34,7 @@ http://api.vertnet-portal.appspot.com/api/search?q={"q":"iptrecordid:\"urn:occur
 
 Queries can be used for global full text search, field keyword search, and spatial search.  This document gives a good introduction to each of these.  If you would like to learn more, you will want to read the official [documentation for query strings](https://developers.google.com/appengine/docs/python/search/query_strings) from Google.
 
-### Global full text search
+## Global full text search
 
 This is the simplest search option.  It provides a basic keyword search that looks for matching text anywhere in a record.  The sample search above for "noturus placidus" is an example of a global full text search.  As a slightly more complex example, to search for all records that contain "mvz" (the abbreviation for the [Museum of Vertebrate Zoology](http://mvz.berkeley.edu/)), "gymnogyps" (the genus of the rare [California condor](http://en.wikipedia.org/wiki/California_Condor)), and "california" anywhere in the record, you could use this query:
 
@@ -46,7 +46,7 @@ Query strings can use the Boolean operators AND, OR, and NOT (they must be writt
 
 which means that all three search terms ("mvz", "gymnogyps", and "california") must occur in a record for it to match the search query.  If you try running these two versions of the query, you will see that they produce the same results.
 
-### Field-specific keyword search
+## Field-specific keyword search
 
 You can also limit keyword searches to match only specific values of Darwin Core terms.  To do so, provide the name of the Darwin Core term immediately before the search text, separated from it by a colon (":").  For example, suppose we want to find records of the [black-footed ferret](http://en.wikipedia.org/wiki/Black-footed_ferret), _Mustela nigripes_, by explicitly searching for its scientific name.  We could use this query:
 
@@ -62,7 +62,7 @@ Or, to search for more than one iptrecordid at a time, string the list together 
 
 The following Darwin Core terms are indexed and available for searching:
 
-### RECORD-LEVEL ###
+### Record-Level ###
 * institutioncode
 * collectioncode
 * catalognumber
@@ -74,7 +74,7 @@ The following Darwin Core terms are indexed and available for searching:
 * isfossil (dwc:basisOfRecord is FossilSpecimen or collection is a paleo collection) {'0','1'}
 * hasmedia (has dwc:associatedMedia) {'0','1'}
  
-### OCCURRENCE ###
+### Occurrence ###
 * iptrecordid (same as dwc:occurrenceID)
 * recordedby
 * recordnumber
@@ -88,7 +88,7 @@ The following Darwin Core terms are indexed and available for searching:
 * hastissue (has dwc:preparation that suggests tissue is available) {'0','1'}
 * reproductivecondition
  
-### EVENT (for year, month, day, see below) ###
+### Event (for year, month, day, see below) ###
 * eventdate
 * year
 * month
@@ -96,7 +96,7 @@ The following Darwin Core terms are indexed and available for searching:
 * startdayofyear
 * enddayofyear
  
-### LOCATION ###
+### Location ###
 * continent
 * country
 * stateprovince
@@ -112,17 +112,17 @@ The following Darwin Core terms are indexed and available for searching:
 * location (a Google GeoField of the dwc:decimalLatitude, dwc:decimalLongitude)
 * mappable (has valid dwc:decimalLatitude, dwc:decimalLongitude) {'0','1'}
  
-### GEOLOGICAL CONTEXT ###
+### Geological Context ###
 * bed
 * formation
 * group
 * member
  
-### IDENTIFICATION ###
+### Identification ###
 * typestatus
 * hastypestatus (dwc:typeStatus is populated) {'0','1'}
  
-### TAXON ###
+### Taxon ###
 * kingdom
 * phylum
 * class
@@ -134,7 +134,7 @@ The following Darwin Core terms are indexed and available for searching:
 * scientificname
 * vernacularname
  
-### TRAIT ###
+### Trait ###
 * haslength (was a value for length extracted?) {'0','1'}
 * hasmass (was a value for mass extracted?) {'0','1'}
 * hassex (does the record have sex?) {'0','1'}
@@ -144,7 +144,7 @@ The following Darwin Core terms are indexed and available for searching:
 * massing (mass measurement extracted from the record) {number}
 (For detailed information about trait extraction and aggregation and querying via the VertNet portal, see http://vertnet.org/resources/traitsguide.html).
 
-### DATA SET ###
+### Data Set ###
 * gbifdatasetid (GBIF identifier for the data set)
 * gbifpublisherid (GBIF identifier for the data publishing organization)
 * lastindexed (date the record was most recently indexed into VertNet) {'YYYY-MM-DD'}
@@ -153,7 +153,7 @@ The following Darwin Core terms are indexed and available for searching:
 * orgcountry (the country where the organization is located)
 * orgstateprovince (the first-level administrative unit where the organization is located)
  
-### INDEX ###
+### Index ###
 * rank (a higher number means the record is more complete with respect to georeferences, scientific names, and event dates) (see rec_rank() in https://github.com/VertNet/post-harvest-processor/blob/master/lib/vn_utils.py) {1-12}
 * vntype {specimen, observation}
 * hashid (a value to distribute records in 10k bins) {0-9998}
@@ -183,7 +183,7 @@ Similarly, we could look for those records that also have sex data and a particu
 [http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes hassex:1 lengthtype:'total length' lengthinmm>=450 lengthinmm<=500 massing=450"}]
 (http://api.vertnet-portal.appspot.com/api/search?q=%7B%22q%22:%22genus:mustela%20specificepithet:nigripes%20hassex:1%20lengthtype:%27total%20length%27%20lengthinmm%3E=450%20lengthinmm%3C=500%20massing=450%22%7D)
 
-### Spatial search
+## Spatial search
 
 This option allows you to search within a specified number of meters around a given spatial coordinate by using the "distance" operator.  Here is an example query that searches for all records within 2 kilometers of the point 33.529, -105.694:
 
@@ -191,7 +191,7 @@ This option allows you to search within a specified number of meters around a gi
 
 The "distance" operator returns the distance in meters between its two arguments, which in the example above are the value of the "location" field and the point 33.529,-105.694.
 
-## Limiting the number of records that are returned
+# Limiting the number of records that are returned
 
 The optional "l" property of the API search request object allows you to specify the maximum number of records the request should return.  The default value of "l" is 400.  This default was chosen to optimize API performance under a variety of search scenarios, so it should work well most of the time.  If you would like to use a custom value for "l", you can set it to any integer value from 1 to 1,000, inclusive.
 
@@ -199,7 +199,7 @@ For example, to retrieve only the first 20 records for [Swainson's hawk](http://
 
 [http://api.vertnet-portal.appspot.com/api/search?q={"q":"buteo swainsoni","l":20}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22buteo%20swainsoni%22,%22l%22:20})
 
-## Retrieving large result sets
+# Retrieving large result sets
 
 Most of the API search requests that we've looked at so far have returned relatively small result sets, such that we could retrieve all matching records in a single response object.  As long as the total number of matching records is 1,000 or less, you can retrieve the entire result set with a single API request by using an appropriate value of the "l" request parameter.
 
