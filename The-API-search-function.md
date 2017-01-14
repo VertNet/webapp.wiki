@@ -1,6 +1,6 @@
 <!-- MarkdownTOC -->
 
-1. [Requirements](#requirements)
+1. [Introduction](#introduction)
 1. [Architecture Overview](#architecture-overview)
 1. [Configuring `gcloud`](#configuring-gcloud)
 1. [Getting started](#getting-started)
@@ -11,6 +11,7 @@
     1. [Create and activate a new branch](#create-and-activate-a-new-branch)
     1. [Commit your work](#commit-your-work)
 
+<a name="introduction"></a>
 # Introduction
 
 The search function of the VertNet API provides a simple way to access VertNet data programmatically.  With appropriate API requests, you can easily automate searching for and retrieving custom data sets from VertNet.
