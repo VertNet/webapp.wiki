@@ -2,9 +2,9 @@
 
 1. [Introduction](#introduction)
 1. [Search query strings](#searchquerystrings)
-    1. [Global full text search](##globalfulltextsearch)
-    1. [Field-specific keyword search](##field-specifickeywordsearch)
-    1. [Spatial search](###spatialsearch)
+    1. [Global full text search](#globalfulltextsearch)
+    1. [Field-specific keyword search](#field-specifickeywordsearch)
+    1. [Spatial search](#spatialsearch)
 1. [Limiting the number of records returned](#limitingthenumberofrecordsreturned)
 1. [Retrieving large result sets](#retrievinglargeresultsets)
 
