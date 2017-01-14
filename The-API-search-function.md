@@ -215,7 +215,7 @@ For example, to retrieve only the first 20 records for [Swainson's hawk](http://
 
 [http://api.vertnet-portal.appspot.com/api/search?q={"q":"buteo swainsoni","l":20}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22buteo%20swainsoni%22,%22l%22:20})
 
-<a name="Retrieving large result sets"></a>
+<a name="retrievinglargeresultsets"></a>
 # Retrieving large result sets
 
 Most of the API search requests that we've looked at so far have returned relatively small result sets, such that we could retrieve all matching records in a single response object.  As long as the total number of matching records is 1,000 or less, you can retrieve the entire result set with a single API request by using an appropriate value of the "l" request parameter.
