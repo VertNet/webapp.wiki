@@ -4,6 +4,7 @@
 1. [Search query strings](#searchquerystrings)
     1. [Global full text search](#globalfulltextsearch)
     1. [Field-specific keyword search](#field-specifickeywordsearch)
+        1. [Some querying examples](#somequeryingexamples)
     1. [Spatial search](#spatialsearch)
 1. [Limiting the number of records returned](#limitingthenumberofrecordsreturned)
 1. [Retrieving large result sets](#retrievinglargeresultsets)
@@ -63,7 +64,7 @@ which means that all three search terms ("mvz", "gymnogyps", and "california") m
 ## Field-specific keyword search
 
 You can also limit keyword searches to match only specific values of Darwin Core terms.  To do so, provide the name of the Darwin Core term immediately before the search text, separated from it by a colon (":"). 
-The following Darwin Core terms are indexed and available for searching:
+The following terms (with non-Darwin Core terms in italics) are indexed and available for searching:
 
 ### Record-Level ###
 * institutioncode
@@ -162,6 +163,7 @@ The following Darwin Core terms are indexed and available for searching:
 * hashid (a value to distribute records in 10k bins) {0-9998}
 * verbatim_record (the whole record)
 
+<a name="somequeryingexamples"></a>
 ### Some querying examples
 
 For example, suppose we want to find records of the [black-footed ferret](http://en.wikipedia.org/wiki/Black-footed_ferret), _Mustela nigripes_, by explicitly searching for its scientific name.  We could use this query:
