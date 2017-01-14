@@ -1,12 +1,12 @@
 <!-- MarkdownTOC -->
 
 1. [Introduction](#introduction)
-1. [Search query strings](#Search query strings)
-    1. [Global full text search](##Global full text search)
-    1. [Field-specific keyword search](##Field-specific keyword search)
-    1. [Spatial search](###Spatial search)
-1. [Limiting the number of records returned](#Limiting the number of records returned)
-1. [Retrieving large result sets](#Retrieving large result sets)
+1. [Search query strings](#search query strings)
+    1. [Global full text search](##global full text search)
+    1. [Field-specific keyword search](##field-specific keyword search)
+    1. [Spatial search](###spatial search)
+1. [Limiting the number of records returned](#limiting the number of records returned)
+1. [Retrieving large result sets](#retrieving large result sets)
 
 <a name="introduction"></a>
 # Introduction
