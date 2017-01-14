@@ -5,7 +5,7 @@
     1. [Global full text search](##Global full text search)
     1. [Field-specific keyword search](##Field-specific keyword search)
     1. [Spatial search](###Spatial search)
-1. [Limiting the number of records that are returned](#Limiting the number of records that are returned)
+1. [Limiting the number of records returned](#Limiting the number of records returned)
 1. [Retrieving large result sets](#Retrieving large result sets)
 
 <a name="introduction"></a>
@@ -206,8 +206,8 @@ This option allows you to search within a specified number of meters around a gi
 
 The "distance" operator returns the distance in meters between its two arguments, which in the example above are the value of the "location" field and the point 33.529,-105.694.
 
-<a name="Limiting the number of records that are returned"></a>
-# Limiting the number of records that are returned
+<a name="Limiting the number of records returned"></a>
+# Limiting the number of records returned
 
 The optional "l" property of the API search request object allows you to specify the maximum number of records the request should return.  The default value of "l" is 400.  This default was chosen to optimize API performance under a variety of search scenarios, so it should work well most of the time.  If you would like to use a custom value for "l", you can set it to any integer value from 1 to 1,000, inclusive.
 
