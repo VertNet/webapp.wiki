@@ -2,11 +2,11 @@
 
 1. [Introduction](#introduction)
 1. [Search query strings](#searchquerystrings)
-    1. [Global full text search](##global full text search)
-    1. [Field-specific keyword search](##field-specific keyword search)
-    1. [Spatial search](###spatial search)
-1. [Limiting the number of records returned](#limiting the number of records returned)
-1. [Retrieving large result sets](#retrieving large result sets)
+    1. [Global full text search](##globalfulltextsearch)
+    1. [Field-specific keyword search](##field-specifickeywordsearch)
+    1. [Spatial search](###spatialsearch)
+1. [Limiting the number of records returned](#limitingthenumberofrecordsreturned)
+1. [Retrieving large result sets](#retrievinglargeresultsets)
 
 <a name="introduction"></a>
 # Introduction
@@ -46,7 +46,7 @@ http://api.vertnet-portal.appspot.com/api/search?q={"q":"iptrecordid:\"urn:occur
 
 Queries can be used for global full text search, field keyword search, and spatial search.  This document gives a good introduction to each of these.  If you would like to learn more, you will want to read the official [documentation for query strings](https://developers.google.com/appengine/docs/python/search/query_strings) from Google.
 
-<a name="Global full text search"></a>
+<a name="globalfulltextsearch"></a>
 ## Global full text search
 
 This is the simplest search option.  It provides a basic keyword search that looks for matching text anywhere in a record.  The sample search above for "noturus placidus" is an example of a global full text search.  As a slightly more complex example, to search for all records that contain "mvz" (the abbreviation for the [Museum of Vertebrate Zoology](http://mvz.berkeley.edu/)), "gymnogyps" (the genus of the rare [California condor](http://en.wikipedia.org/wiki/California_Condor)), and "california" anywhere in the record, you could use this query:
@@ -59,7 +59,7 @@ Query strings can use the Boolean operators AND, OR, and NOT (they must be writt
 
 which means that all three search terms ("mvz", "gymnogyps", and "california") must occur in a record for it to match the search query.  If you try running these two versions of the query, you will see that they produce the same results.
 
-<a name="Field-specific keyword search"></a>
+<a name="field-specifickeywordsearch"></a>
 ## Field-specific keyword search
 
 You can also limit keyword searches to match only specific values of Darwin Core terms.  To do so, provide the name of the Darwin Core term immediately before the search text, separated from it by a colon (":").  For example, suppose we want to find records of the [black-footed ferret](http://en.wikipedia.org/wiki/Black-footed_ferret), _Mustela nigripes_, by explicitly searching for its scientific name.  We could use this query:
@@ -197,7 +197,7 @@ Similarly, we could look for those records that also have sex data and a particu
 [http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes hassex:1 lengthtype:'total length' lengthinmm>=450 lengthinmm<=500 massing=450"}]
 (http://api.vertnet-portal.appspot.com/api/search?q=%7B%22q%22:%22genus:mustela%20specificepithet:nigripes%20hassex:1%20lengthtype:%27total%20length%27%20lengthinmm%3E=450%20lengthinmm%3C=500%20massing=450%22%7D)
 
-<a name="Spatial search"></a>
+<a name="spatialsearch"></a>
 ## Spatial search
 
 This option allows you to search within a specified number of meters around a given spatial coordinate by using the "distance" operator.  Here is an example query that searches for all records within 2 kilometers of the point 33.529, -105.694:
@@ -206,7 +206,7 @@ This option allows you to search within a specified number of meters around a gi
 
 The "distance" operator returns the distance in meters between its two arguments, which in the example above are the value of the "location" field and the point 33.529,-105.694.
 
-<a name="Limiting the number of records returned"></a>
+<a name="limitingthenumberofrecordsreturned"></a>
 # Limiting the number of records returned
 
 The optional "l" property of the API search request object allows you to specify the maximum number of records the request should return.  The default value of "l" is 400.  This default was chosen to optimize API performance under a variety of search scenarios, so it should work well most of the time.  If you would like to use a custom value for "l", you can set it to any integer value from 1 to 1,000, inclusive.
