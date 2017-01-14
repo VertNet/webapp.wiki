@@ -1,15 +1,12 @@
 <!-- MarkdownTOC -->
 
 1. [Introduction](#introduction)
-1. [Architecture Overview](#architecture-overview)
-1. [Configuring `gcloud`](#configuring-gcloud)
-1. [Getting started](#getting-started)
-    1. [Grabbing the code](#grabbing-the-code)
-    1. [Launching the development server](#launching-the-development-server)
-1. [Development best practices](#development-best-practices)
-    1. [Before getting your hands dirty...](#before-getting-your-hands-dirty)
-    1. [Create and activate a new branch](#create-and-activate-a-new-branch)
-    1. [Commit your work](#commit-your-work)
+1. [Search query strings](#Search query strings)
+    1. [Global full text search](##Global full text search)
+    1. [Field-specific keyword search](##Field-specific keyword search)
+    1. [Spatial search](###Spatial search)
+1. [Limiting the number of records that are returned](#Limiting the number of records that are returned)
+1. [Retrieving large result sets](#Retrieving large result sets)
 
 <a name="introduction"></a>
 # Introduction
@@ -40,6 +37,7 @@ As a simple example, the following request searches for _Noturus placidus_ (the 
 
 This document discusses each possible property of the search request object ("q", "l", and "c") in detail, beginning with the query string.
 
+<a name="Search query strings"></a>
 # Search query strings
 
 The search query is specified as the value of the "q" property of the JSON API request object (e.g., "noturus placidus" in the example above).  A search query is just a string that contains at most 2000 Unicode characters. Searches are case insensitive in terms of the content they match, but the boolean operators AND, OR, and NOT (discussed below) must be written in upper case and the term names must be in all lower case (e.g. "basisofrecord"). Looking for punctuated content is a little tricky. You have to enclose the exact string you are looking for in escaped quotes, for example, the following API search looks for any records that contain the exact string ```urn:occurrence:Arctos:CUMV:Amph:10008:2243441```:
@@ -48,6 +46,7 @@ http://api.vertnet-portal.appspot.com/api/search?q={"q":"iptrecordid:\"urn:occur
 
 Queries can be used for global full text search, field keyword search, and spatial search.  This document gives a good introduction to each of these.  If you would like to learn more, you will want to read the official [documentation for query strings](https://developers.google.com/appengine/docs/python/search/query_strings) from Google.
 
+<a name="Global full text search"></a>
 ## Global full text search
 
 This is the simplest search option.  It provides a basic keyword search that looks for matching text anywhere in a record.  The sample search above for "noturus placidus" is an example of a global full text search.  As a slightly more complex example, to search for all records that contain "mvz" (the abbreviation for the [Museum of Vertebrate Zoology](http://mvz.berkeley.edu/)), "gymnogyps" (the genus of the rare [California condor](http://en.wikipedia.org/wiki/California_Condor)), and "california" anywhere in the record, you could use this query:
@@ -60,6 +59,7 @@ Query strings can use the Boolean operators AND, OR, and NOT (they must be writt
 
 which means that all three search terms ("mvz", "gymnogyps", and "california") must occur in a record for it to match the search query.  If you try running these two versions of the query, you will see that they produce the same results.
 
+<a name="Field-specific keyword search"></a>
 ## Field-specific keyword search
 
 You can also limit keyword searches to match only specific values of Darwin Core terms.  To do so, provide the name of the Darwin Core term immediately before the search text, separated from it by a colon (":").  For example, suppose we want to find records of the [black-footed ferret](http://en.wikipedia.org/wiki/Black-footed_ferret), _Mustela nigripes_, by explicitly searching for its scientific name.  We could use this query:
@@ -197,6 +197,7 @@ Similarly, we could look for those records that also have sex data and a particu
 [http://api.vertnet-portal.appspot.com/api/search?q={"q":"genus:mustela specificepithet:nigripes hassex:1 lengthtype:'total length' lengthinmm>=450 lengthinmm<=500 massing=450"}]
 (http://api.vertnet-portal.appspot.com/api/search?q=%7B%22q%22:%22genus:mustela%20specificepithet:nigripes%20hassex:1%20lengthtype:%27total%20length%27%20lengthinmm%3E=450%20lengthinmm%3C=500%20massing=450%22%7D)
 
+<a name="Spatial search"></a>
 ## Spatial search
 
 This option allows you to search within a specified number of meters around a given spatial coordinate by using the "distance" operator.  Here is an example query that searches for all records within 2 kilometers of the point 33.529, -105.694:
@@ -205,6 +206,7 @@ This option allows you to search within a specified number of meters around a gi
 
 The "distance" operator returns the distance in meters between its two arguments, which in the example above are the value of the "location" field and the point 33.529,-105.694.
 
+<a name="Limiting the number of records that are returned"></a>
 # Limiting the number of records that are returned
 
 The optional "l" property of the API search request object allows you to specify the maximum number of records the request should return.  The default value of "l" is 400.  This default was chosen to optimize API performance under a variety of search scenarios, so it should work well most of the time.  If you would like to use a custom value for "l", you can set it to any integer value from 1 to 1,000, inclusive.
@@ -213,6 +215,7 @@ For example, to retrieve only the first 20 records for [Swainson's hawk](http://
 
 [http://api.vertnet-portal.appspot.com/api/search?q={"q":"buteo swainsoni","l":20}](http://api.vertnet-portal.appspot.com/api/search?q={%22q%22:%22buteo%20swainsoni%22,%22l%22:20})
 
+<a name="Retrieving large result sets"></a>
 # Retrieving large result sets
 
 Most of the API search requests that we've looked at so far have returned relatively small result sets, such that we could retrieve all matching records in a single response object.  As long as the total number of matching records is 1,000 or less, you can retrieve the entire result set with a single API request by using an appropriate value of the "l" request parameter.
