@@ -67,8 +67,7 @@ which means that all three search terms ("mvz", "gymnogyps", and "california") m
 <a name="searchablefields"></a>
 ###Searchable fields
 
-You can also limit keyword searches to match only specific values of particular terms.  To do so, provide the name of the term immediately before the search text, separated from it by a colon (":"), see examples below. 
-The following terms (with non-Darwin Core terms in italics) are indexed and available for searching:
+You can also limit keyword searches to match specific values of particular terms.  To do so, provide the name of the term immediately before the search text, separated from it by a colon (":"), see examples below the list of terms. The following terms (with non-Darwin Core terms in italics) are indexed and available for searching:
 
 ### Record-Level ###
 * institutioncode
@@ -76,11 +75,11 @@ The following terms (with non-Darwin Core terms in italics) are indexed and avai
 * catalognumber
 * dctype (dcterms:type)
 * license (dcterms:license)
-* iptlicense (eml:intellectualRights)
-* haslicense (dcterms:license or eml:intellectualRights has a license designated) {'0','1'}
+* _iptlicense_ (eml:intellectualRights)
+* _haslicense_ (dcterms:license or eml:intellectualRights has a license designated) {'0','1'}
 * basisofrecord {PreservedSpecimen, FossilSpecimen, MaterialSample, Occurrence, MachineObservation, HumanObservation}
-* isfossil (dwc:basisOfRecord is FossilSpecimen or collection is a paleo collection) {'0','1'}
-* hasmedia (has dwc:associatedMedia) {'0','1'}
+* _isfossil_ (dwc:basisOfRecord is FossilSpecimen or collection is a paleo collection) {'0','1'}
+* _hasmedia_ (has dwc:associatedMedia) {'0','1'}
  
 ### Occurrence ###
 * iptrecordid (same as dwc:occurrenceID)
@@ -88,12 +87,12 @@ The following terms (with non-Darwin Core terms in italics) are indexed and avai
 * recordnumber
 * fieldnumber
 * establishmentmeans
-* wascaptive (dwc:establishmentMeans or occurrenceRemarks suggests it was captive) {'0','1'}
-* wasinvasive (was the organism recorded to be invasive where and when it occurred) {'0','1'}
+* _wascaptive_ (dwc:establishmentMeans or occurrenceRemarks suggests it was captive) {'0','1'}
+* _wasinvasive_ (was the organism recorded to be invasive where and when it occurred) {'0','1'}
 * sex (standardized sex from original sex field or extracted from elsewhere in the record)
 * lifestage (lifeStage from original sex field or extracted from elsewhere in the record)
 * preparations
-* hastissue (has dwc:preparation that suggests tissue is available) {'0','1'}
+* _hastissue_ (has dwc:preparation that suggests tissue is available) {'0','1'}
 * reproductivecondition
  
 ### Event (for year, month, day, see below) ###
@@ -117,8 +116,8 @@ The following terms (with non-Darwin Core terms in italics) are indexed and avai
 * geodeticdatum
 * georeferencedby
 * georeferenceverificationstatus
-* location (a Google GeoField of the dwc:decimalLatitude, dwc:decimalLongitude)
-* mappable (has valid dwc:decimalLatitude, dwc:decimalLongitude) {'0','1'}
+* _location_ (a Google GeoField of the dwc:decimalLatitude, dwc:decimalLongitude)
+* _mappable_ (has valid dwc:decimalLatitude, dwc:decimalLongitude) {'0','1'}
  
 ### Geological Context ###
 * bed
@@ -128,7 +127,7 @@ The following terms (with non-Darwin Core terms in italics) are indexed and avai
  
 ### Identification ###
 * typestatus
-* hastypestatus (dwc:typeStatus is populated) {'0','1'}
+* _hastypestatus_ (dwc:typeStatus is populated) {'0','1'}
  
 ### Taxon ###
 * kingdom
@@ -143,29 +142,29 @@ The following terms (with non-Darwin Core terms in italics) are indexed and avai
 * vernacularname
  
 ### Trait ###
-* haslength (was a value for length extracted?) {'0','1'}
-* hasmass (was a value for mass extracted?) {'0','1'}
-* hassex (does the record have sex?) {'0','1'}
-* haslifestage (does the record have life stage?) {'0','1'}
-* lengthtype (type of length measurement extracted from the record, can refer to a number or to a range) {'total length', 'standard length', 'snout-vent length','head-body length', 'fork length', 'total length range', 'standard length range', 'snout-vent length range','head-body length range', 'fork length range'}
-* lengthinmm (length measurement extracted from the record) {number}
-* massing (mass measurement extracted from the record) {number}
+* _haslength_ (was a value for length extracted?) {'0','1'}
+* _hasmass_ (was a value for mass extracted?) {'0','1'}
+* _hassex_ (does the record have sex?) {'0','1'}
+* _haslifestage_ (does the record have life stage?) {'0','1'}
+* _lengthtype_ (type of length measurement extracted from the record, can refer to a number or to a range) {'total length', 'standard length', 'snout-vent length','head-body length', 'fork length', 'total length range', 'standard length range', 'snout-vent length range','head-body length range', 'fork length range'}
+* _lengthinmm_ (length measurement extracted from the record) {number}
+* _massing_ (mass measurement extracted from the record) {number}
 (For detailed information about trait extraction and aggregation and querying via the VertNet portal, see http://vertnet.org/resources/traitsguide.html).
 
 ### Data Set ###
-* gbifdatasetid (GBIF identifier for the data set)
-* gbifpublisherid (GBIF identifier for the data publishing organization)
-* lastindexed (date the record was most recently indexed into VertNet) {'YYYY-MM-DD'}
-* networks {MaNIS, ORNIS, HerpNET, FishNet, VertNet, Arctos, Paleo}
-* migrator (the version of the migrator used to process the data set) {'YYYY'-'MM'-'DD'}
-* orgcountry (the country where the organization is located)
-* orgstateprovince (the first-level administrative unit where the organization is located)
+* _gbifdatasetid_ (GBIF identifier for the data set)
+* _gbifpublisherid_ (GBIF identifier for the data publishing organization)
+* _lastindexed_ (date the record was most recently indexed into VertNet) {'YYYY-MM-DD'}
+* _networks_ {MaNIS, ORNIS, HerpNET, FishNet, VertNet, Arctos, Paleo}
+* _migrator_ (the version of the migrator used to process the data set) {'YYYY'-'MM'-'DD'}
+* _orgcountry_ (the country where the organization is located)
+* _orgstateprovince_ (the first-level administrative unit where the organization is located)
  
 ### Index ###
-* rank (a higher number means the record is more complete with respect to georeferences, scientific names, and event dates) (see rec_rank() in https://github.com/VertNet/post-harvest-processor/blob/master/lib/vn_utils.py) {1-12}
-* vntype {specimen, observation}
-* hashid (a value to distribute records in 10k bins) {0-9998}
-* verbatim_record (the whole record)
+* _rank_ (a higher number means the record is more complete with respect to georeferences, scientific names, and event dates) (see rec_rank() in https://github.com/VertNet/post-harvest-processor/blob/master/lib/vn_utils.py) {1-12}
+* _vntype_ {specimen, observation}
+* _hashid_ (a value to distribute records in 10k bins) {0-9998}
+* _verbatim_record_ (the whole record)
 
 <a name="somequeryingexamples"></a>
 ### Some querying examples
