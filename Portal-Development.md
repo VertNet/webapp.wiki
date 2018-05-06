@@ -143,3 +143,11 @@ Alternatively, you can delete the remote origin branch on GitHub on the applicat
 https://github.com/VertNet/webapp/branches
 
 Start the next feature by checking out master (or another branch in progress and following the same development pattern.
+
+## Deploy the production version
+Once the app is satisfactorily tested, deploy it to the production version:
+
+```bash
+$ gcloud app deploy --version prod portal-web.yaml --promote
+```
+
