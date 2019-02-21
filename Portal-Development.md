@@ -66,10 +66,15 @@ NOTE: The appcfg.py method of deployment is out of date. Use gcloud instead. A f
 appcfg.py update -V myversion . 
 ```
 
+Deploy a non-production version:
 ```
 gcloud app deploy portal-web.yaml --version pagodarose --no-promote
 ```
 
+Deploy a production version:
+```
+gcloud app deploy portal-web.yaml --version prod --promote
+```
 You will be asked to enter a gmail address and password that has administrative rights to the application. To see if you have these rights, open the project dashboard at the following URL:
 
 https://appengine.google.com/dashboard?&app_id=s~vertnet-portal
